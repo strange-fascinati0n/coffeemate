@@ -363,3 +363,15 @@
 
 /* Barista Table: room for the floating HUD cards (desktop only). */
 @custom-variant desk (@media (min-width: 1024px));
+
+/* Coffee machine: a drip falling from the portafilter while pouring. */
+@keyframes cm-drip {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}

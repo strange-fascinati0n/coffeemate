@@ -21,6 +21,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   logging: false,
+  experimental: { mcpServer: false },
   reactStrictMode: true,
   turbopack: {
     rules: {

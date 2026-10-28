@@ -18,6 +18,7 @@ import {
   ingredientForConcentrate,
   itemAmount,
   itemMeta,
+  machineStatus,
   nextAmount,
   pourInterval,
   sortedPantry,
@@ -306,5 +307,31 @@ describe("stage rail and empty cup", () => {
     expect(hasContent(empty())).toBe(false);
     expect(hasContent(edit(empty(), (x) => (x.waterMl = 10)))).toBe(true);
     expect(hasContent(edit(empty(), (x) => (x.toppings.cinnamon = 1)))).toBe(true);
+  });
+});
+
+describe("machineStatus", () => {
+  const latte = () => emptyRecipe("cafe-latte")!;
+  const idle = { loaded: false, pouring: null };
+  it("shows one line per machine state", () => {
+    expect(machineStatus(null, idle)).toEqual({ mode: "off", text: "Pick a drink" });
+    expect(machineStatus(latte(), idle)).toEqual({ mode: "load", text: "Load the hopper" });
+    expect(machineStatus(latte(), { loaded: true, pouring: null })).toEqual({
+      mode: "ready",
+      text: "Ready · Espresso",
+    });
+    expect(machineStatus(latte(), { loaded: true, pouring: "concentrate" })).toEqual({
+      mode: "pouring",
+      text: "Pouring espresso…",
+    });
+    expect(machineStatus(latte(), { loaded: false, pouring: "water" }).text).toBe("Hot water…");
+    expect(machineStatus(defaultRecipe("cafe-latte")!, { loaded: true, pouring: null })).toEqual({
+      mode: "done",
+      text: "Base done ✓",
+    });
+  });
+  it("names the drink's own concentrate", () => {
+    const matcha = emptyRecipe("iced-matcha-latte")!;
+    expect(machineStatus(matcha, { loaded: true, pouring: null }).text).toBe("Ready · Matcha base");
   });
 });

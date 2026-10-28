@@ -388,3 +388,23 @@ export function stageRail(recipe: Recipe | null): Stage[] {
     return { id: s.id, n: i + 1, label: s.label, status };
   });
 }
+
+// ---- Machine display -----------------------------------------------------------
+
+export type MachineMode = "off" | "load" | "ready" | "pouring" | "done";
+
+/** The coffee machine's screen: one status line per state. */
+export function machineStatus(
+  recipe: Recipe | null,
+  opts: { loaded: boolean; pouring: "water" | "concentrate" | null },
+): { mode: MachineMode; text: string } {
+  const preset = recipe ? getPreset(recipe.baseId) : undefined;
+  if (!recipe || !preset) return { mode: "off", text: "Pick a drink" };
+  const label = CONCENTRATE_META[preset.concentrate].label;
+  if (opts.pouring === "water") return { mode: "pouring", text: "Hot water…" };
+  if (opts.pouring === "concentrate")
+    return { mode: "pouring", text: `Pouring ${label.toLowerCase()}…` };
+  if (baseIsPoured(recipe)) return { mode: "done", text: "Base done ✓" };
+  if (!opts.loaded) return { mode: "load", text: "Load the hopper" };
+  return { mode: "ready", text: `Ready · ${label}` };
+}

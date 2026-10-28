@@ -12,6 +12,7 @@ import {
   ALL_ITEMS,
   ingredientForConcentrate,
   itemId,
+  machineStatus,
   pourInterval,
   PANTRY,
   sortedPantry,
@@ -172,6 +173,10 @@ export function Station(props: Props) {
                   concentrateReady={actions.loaded}
                   disabled={!chosen}
                   pulseKey={props.machinePulse}
+                  status={machineStatus(recipe, {
+                    loaded: actions.loaded,
+                    pouring: concentrate.pouring ? "concentrate" : water.pouring ? "water" : null,
+                  })}
                 />
                 <div className="flex min-w-0 flex-col items-center gap-2">
                   <ShelfRing

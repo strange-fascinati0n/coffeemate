@@ -1,10 +1,11 @@
 // Station pieces: machine, pantry, shelf ring, stage rail, bubble, ghost.
 "use client";
 
-import { Check, Droplets, Lock, Thermometer } from "lucide-react";
+import { Check, Coffee, Lock, Thermometer } from "lucide-react";
+import { CONCENTRATE_COLOR } from "@/components/cup-illustration";
 import type { PointerEvent, ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
-import type { Preset, Recipe } from "../catalog";
+import type { ConcentrateKind, Preset, Recipe } from "../catalog";
 import { lockLabel, premiumLabel } from "../labels";
 import {
   ALL_ITEMS,
@@ -14,6 +15,7 @@ import {
   itemMeta,
   lockedLevel,
   stageRail,
+  type MachineMode,
   type PantryItem,
   type StageId,
   type StationItem,
@@ -58,6 +60,7 @@ export function Machine({
   concentrateReady,
   disabled,
   pulseKey,
+  status,
 }: {
   preset: Preset | undefined;
   loadedItem: PantryItem | null;
@@ -70,38 +73,46 @@ export function Machine({
   concentrateReady: boolean;
   disabled: boolean;
   pulseKey: number;
+  status: { mode: MachineMode; text: string };
 }) {
-  const label = preset ? CONCENTRATE_LABEL(preset) : "Concentrate";
+  const label = preset ? CONCENTRATE_LABEL(preset) : "Brew";
+  const pouring = waterPouring || concentratePouring;
+  const fill = loadedItem ? CONCENTRATE_COLOR[loadedItem.kind as ConcentrateKind] : null;
   return (
     <div
       key={pulseKey}
+      role="group"
+      aria-label="Coffee machine"
       className={cn(
-        "grid grid-cols-2 gap-2 rounded-2xl border bg-[color-mix(in_oklab,var(--card-solid)_80%,var(--muted))] p-2 wide:flex wide:flex-col",
+        "relative flex gap-2 rounded-[1.75rem] border border-black/20 bg-[linear-gradient(180deg,#4a4f55,#2a2e33)] p-2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_6px_16px_rgba(0,0,0,.25)] wide:flex-col",
         pulseKey > 0 && "animate-[cm-pop_420ms_ease-out]",
       )}
-      aria-label="Coffee machine"
-      role="group"
     >
+      {/* Bean hopper: a glass bin, and the pantry's drop target. */}
       <div
         ref={hopperRef}
         className={cn(
-          "col-span-2 flex min-h-14 items-center gap-2 rounded-xl border-2 border-dashed px-2 transition-colors",
+          "relative flex w-[38%] shrink-0 flex-col items-center justify-end overflow-hidden rounded-t-2xl rounded-b-lg border-2 bg-white/10 p-1.5 transition-colors wide:h-24 wide:w-auto",
           hopperHot
-            ? "border-primary bg-primary/10"
+            ? "border-primary bg-primary/25"
             : loadedItem
-              ? "border-success/50"
-              : "border-border",
+              ? "border-white/40"
+              : "border-dashed border-white/30",
         )}
-        aria-live="polite"
       >
-        {loadedItem ? (
-          <PantryArt item={loadedItem} size={36} />
-        ) : (
-          <span className="size-9 rounded-lg bg-muted" aria-hidden />
-        )}
-        <span className="min-w-0 text-xs leading-tight">
-          <span className="block font-medium">Hopper</span>
-          <span className="line-clamp-2 block text-muted-foreground">
+        {fill ? (
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-[55%] opacity-80 motion-safe:animate-[cm-pour_300ms_ease-out]"
+            style={{
+              background: `radial-gradient(circle at 30% 40%, rgba(255,255,255,.18) 0 2px, transparent 3px) 0 0 / 9px 8px, ${fill}`,
+            }}
+          />
+        ) : null}
+        <span className="relative flex flex-col items-center text-center text-[10px] leading-tight">
+          {loadedItem ? <PantryArt item={loadedItem} size={30} /> : null}
+          <span className="font-semibold tracking-wide uppercase">Hopper</span>
+          <span className="line-clamp-2 text-white/75">
             {loadedItem ? (
               <>
                 <Check className="mr-0.5 inline size-3" aria-hidden />
@@ -113,39 +124,120 @@ export function Machine({
           </span>
         </span>
       </div>
-      <button
-        type="button"
-        disabled={disabled}
-        className={cn(
-          "flex min-h-11 items-center gap-2 rounded-xl bg-secondary px-3 text-sm font-medium select-none [-webkit-touch-callout:none] disabled:opacity-50",
-          waterPouring && "ring-2 ring-primary",
-        )}
-        {...water}
-      >
-        <Thermometer className="size-4" aria-hidden />
-        Hot water
-      </button>
-      <button
-        type="button"
-        disabled={disabled}
-        aria-disabled={!concentrateReady || disabled}
-        title={concentrateReady ? undefined : "Load the hopper first."}
-        className={cn(
-          "flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold select-none [-webkit-touch-callout:none] disabled:opacity-50",
-          concentrateReady
-            ? "bg-primary text-primary-foreground"
-            : "bg-muted text-muted-foreground",
-          concentratePouring && "ring-2 ring-ring",
-        )}
-        {...concentrate}
-      >
-        <Droplets className="size-4" aria-hidden />
-        <span className="line-clamp-2 text-left leading-tight">{label}</span>
-      </button>
-      <p className="col-span-2 text-[10px] leading-tight text-muted-foreground">
-        Tap for one step, hold to pour.
-      </p>
+
+      <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
+        {/* Display */}
+        <div
+          aria-live="polite"
+          className="flex w-full items-center gap-1.5 rounded-lg border border-black/40 bg-[#0e1712] px-2 py-1.5 font-mono text-[11px] leading-tight text-[#8ef0b0] shadow-[inset_0_2px_4px_rgba(0,0,0,.6)]"
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full",
+              status.mode === "off" && "bg-white/25",
+              status.mode === "load" && "bg-amber-400",
+              (status.mode === "ready" || status.mode === "done") && "bg-[#8ef0b0]",
+              status.mode === "pouring" && "bg-[#8ef0b0] motion-safe:animate-pulse",
+            )}
+          />
+          <span className="min-w-0 truncate">{status.text}</span>
+        </div>
+
+        {/* Buttons */}
+        <div className="grid w-full grid-cols-2 gap-2">
+          <MachineButton
+            label="Hot water"
+            icon={<Thermometer className="size-5" aria-hidden />}
+            pressed={waterPouring}
+            lit={!disabled}
+            disabled={disabled}
+            tone="water"
+            hold={water}
+          />
+          <MachineButton
+            label={label}
+            icon={<Coffee className="size-5" aria-hidden />}
+            pressed={concentratePouring}
+            lit={concentrateReady && !disabled}
+            disabled={disabled}
+            ariaDisabled={!concentrateReady || disabled}
+            title={concentrateReady ? undefined : "Load the hopper first."}
+            tone="brew"
+            hold={concentrate}
+          />
+        </div>
+
+        {/* Group head, portafilter and drip tray */}
+        <div aria-hidden className="relative flex w-full flex-col items-center">
+          <span className="h-2.5 w-14 rounded-b-md bg-[linear-gradient(180deg,#c9cdd2,#8a9097)]" />
+          <span className="relative flex h-2 w-16 items-center rounded-sm bg-[#1b1d20]">
+            <span className="absolute left-full h-1.5 w-7 rounded-r-full bg-[#1b1d20]" />
+          </span>
+          <span className="flex h-3 w-full justify-center">
+            {pouring ? (
+              <span className="mt-0.5 size-1.5 rounded-full bg-[#b07a4a] motion-safe:animate-[cm-drip_500ms_ease-in_infinite]" />
+            ) : null}
+          </span>
+          <span className="h-1.5 w-[85%] rounded-full bg-[repeating-linear-gradient(90deg,#9aa0a6_0_3px,#5b6066_3px_6px)]" />
+        </div>
+        <p className="text-[10px] leading-tight text-white/60">Tap for one step, hold to pour.</p>
+      </div>
     </div>
+  );
+}
+
+/** A round machine button: pushed in while held, lit when it can run. */
+function MachineButton({
+  label,
+  icon,
+  pressed,
+  lit,
+  disabled,
+  ariaDisabled,
+  title,
+  tone,
+  hold,
+}: {
+  label: string;
+  icon: ReactNode;
+  pressed: boolean;
+  lit: boolean;
+  disabled: boolean;
+  ariaDisabled?: boolean;
+  title?: string;
+  tone: "water" | "brew";
+  hold: HoldProps;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      aria-disabled={ariaDisabled}
+      title={title}
+      aria-pressed={pressed}
+      className="group flex min-h-11 flex-col items-center gap-1 select-none [-webkit-touch-callout:none] disabled:opacity-50"
+      {...hold}
+    >
+      <span
+        className={cn(
+          "flex size-12 items-center justify-center rounded-full border-2 transition-transform duration-75",
+          pressed
+            ? "translate-y-0.5 shadow-[inset_0_3px_6px_rgba(0,0,0,.5)]"
+            : "shadow-[0_3px_0_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.35)] group-active:translate-y-0.5",
+          lit
+            ? tone === "brew"
+              ? "border-primary/70 bg-[radial-gradient(circle_at_35%_30%,#ffb46b,var(--primary))] text-primary-foreground"
+              : "border-sky-200/60 bg-[radial-gradient(circle_at_35%_30%,#e8f4ff,#7fb6e6)] text-[#173a5c]"
+            : "border-white/15 bg-[radial-gradient(circle_at_35%_30%,#6b7076,#3b3f44)] text-white/50",
+        )}
+      >
+        {icon}
+      </span>
+      <span className="line-clamp-2 text-center text-[11px] leading-tight font-semibold">
+        {label}
+      </span>
+    </button>
   );
 }
 
