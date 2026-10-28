@@ -1,0 +1,33 @@
+# Decisions
+
+One line per decision, newest at the bottom. Format: **number · topic** (source): value.
+
+- **1 · Name / slug** (owner): CoffeeMate / `coffeemate`.
+- **2 · Users** (owner): the public (customers) plus admins.
+- **3 · Commercial use / Vercel plan** (owner): hackathon demo, non-commercial, Vercel Hobby. Move to Vercel Pro if a real shop ever uses it.
+- **4 · Sign-in** (owner): open sign-up, email + password, no email verification, no email service.
+- **5 · Roles** (owner): `user` (shown as "Customer") and `admin`. The owner's email becomes the first admin through `ADMIN_EMAILS`; admins can add admins.
+- **6 · Admin-email risk** (owner): sign-up has no email verification, so whoever registers an `ADMIN_EMAILS` address first becomes admin. Mitigation: the owner registers right after the first deploy.
+- **7 · Uploads** (owner): none. The share image is drawn in the browser; one stock photo is committed in `public/`.
+- **8 · Share image** (owner): browser canvas over a free-licence table photo (fallback: a table drawn in code). No paid or AI services, no `next/og`.
+- **9 · Prices** (owner): CBTL PH in-store prices, VAT-inclusive; "est" items are the delivery price ÷ 1.25; add-on rates are estimates. One search (Oct 2026) found no in-store price for an "est" item, so none changed.
+- **10 · VAT** (default, checked Oct 2026): 12%, prices VAT-inclusive, VAT = total × 12/112 rounded half up, computed before Beans.
+- **11 · Beans** (default): 1 Bean per ₱10 paid; 1 Bean = ₱0.50; at most 50% of the amount due, in 10-Bean steps. Beans are tender, not a price cut.
+- **12 · Delivery fee** (default): flat ₱59.00 incl. VAT.
+- **13 · Mad Chemist badge** (default, flagged): one drink with all 5 syrups at ≥ 5 ml each. The spec's "5+ syrup combos" is ambiguous.
+- **14 · Drag-and-drop** (default): not used; tap-to-layer tiles with steppers.
+- **15 · Payments** (owner): all simulated. GCash/Maya as text only, OTP shown on screen, CoffeeCoins mock wallet, labelled "Demo".
+- **16 · Cancellation / refunds** (default): not in the MVP.
+- **17 · Data privacy** (default, flagged for owner review): minimum data; a consent checkbox at sign-up (Philippine Data Privacy Act wording); only the last 4 digits of the demo phone are stored; no personal data in logs.
+- **18 · Backups** (default): later.
+- **19 · Domain** (default): `coffeemate.vercel.app`, or the one Vercel assigns.
+- **20 · Theme** (owner): autumn palette, light and dark, follows the system, with a toggle.
+- **21 · Region** (default): Singapore (Vercel `sin1`, Neon AWS Singapore), the closest to Manila.
+- **22 · Formats** (default): integer centavos shown as "₱31,387.00"; stored in UTC, shown in Asia/Manila as "Sep 17, 2026".
+- **23 · Ship path** (default): straight to production until launch; preview on request or for risky changes. At launch the default flips to preview first and production test data is wiped.
+- **24 · Install to home screen** (owner, Oct 28): add a web app manifest and icons so phones can "Add to Home Screen". No service worker or offline mode.
+- **25 · Cache Components off** (default): `cacheComponents` and `partialPrefetching` are off. Nearly every screen is per-user and rendered per request, so the Suspense-around-every-session rule adds risk without a speed gain here.
+- **26 · Vercel scope** (default): the personal Hobby team `Pul4ng_K4rtily4`, the only Hobby scope on the account.
+- **27 · Tray storage** (default): the tray lives in the browser (localStorage), so it does not follow the user across devices.
+- **28 · Seasonal items** (default): Pumpkin Spice syrup is always available (no date window).
+- **29 · Env loading in scripts** (default): `dotenv` loads `.env.local` for scripts and `drizzle.config.ts`.

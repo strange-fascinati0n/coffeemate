@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CoffeeMate
 
-## Getting Started
+Build your own coffee like a game, step by step in a real barista sequence, with live price, nutrition and a taste radar, then pick it up or have it delivered. Built for the NYHA Junior Dev hackathon.
 
-First, run the development server:
+> All payments are simulated. Demo, no real payment.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+vercel env pull .env.local --environment=development   # dev database only
+pnpm db:migrate && pnpm db:seed
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script             | Does                                              |
+| ------------------ | ------------------------------------------------- |
+| `pnpm dev`         | Start the dev server                              |
+| `pnpm check`       | Lint, file-header check, typecheck, unit tests    |
+| `pnpm verify`      | `check` plus the production build                 |
+| `pnpm db:generate` | Generate SQL migrations from the Drizzle schema   |
+| `pnpm db:migrate`  | Apply migrations (refuses any database but `dev`) |
+| `pnpm db:seed`     | Seed test users and orders (dev only)             |
+| `pnpm env:check`   | Show which env vars are set or missing            |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+Next.js 16 (App Router, TypeScript) on Vercel, Neon Postgres via Drizzle ORM, Better Auth, Tailwind CSS v4 and shadcn/ui. Routes in `src/app` stay thin; each feature lives in `src/features/<feature>` with its pure business rules in `service.ts`. See [docs/plan.md](docs/plan.md).
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pushing `main` deploys to production on Vercel; the build applies database migrations first. See [docs/ops.md](docs/ops.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Known limits
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Demo payments only, no Senior/PWD discounts, and open sign-up without email verification (the first person to register an admin email becomes admin; the owner registers right after the first deploy).

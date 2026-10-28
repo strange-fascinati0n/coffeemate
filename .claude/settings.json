@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm *)",
+      "PowerShell(pnpm *)",
+      "Bash(git *)",
+      "PowerShell(git *)",
+      "Bash(gh *)",
+      "PowerShell(gh *)",
+      "Bash(vercel *)",
+      "PowerShell(vercel *)",
+      "Bash(node scripts/*)",
+      "PowerShell(node scripts/*)",
+      "mcp__next-devtools__*"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git merge *)",
+      "PowerShell(git merge *)",
+      "Bash(git reset --hard*)",
+      "PowerShell(git reset --hard*)",
+      "Bash(git clean *)",
+      "PowerShell(git clean *)",
+      "Bash(git branch -D *)",
+      "PowerShell(git branch -D *)",
+      "Bash(gh repo delete *)",
+      "PowerShell(gh repo delete *)",
+      "Bash(gh secret *)",
+      "PowerShell(gh secret *)",
+      "Bash(pnpm add *)",
+      "PowerShell(pnpm add *)",
+      "Bash(pnpm remove *)",
+      "PowerShell(pnpm remove *)",
+      "Bash(pnpm db:migrate:deploy*)",
+      "PowerShell(pnpm db:migrate:deploy*)",
+      "Bash(vercel --prod*)",
+      "PowerShell(vercel --prod*)",
+      "Bash(vercel deploy *)",
+      "PowerShell(vercel deploy *)",
+      "Bash(vercel rollback *)",
+      "PowerShell(vercel rollback *)",
+      "Bash(vercel env add *)",
+      "PowerShell(vercel env add *)",
+      "Bash(vercel env rm *)",
+      "PowerShell(vercel env rm *)",
+      "Bash(vercel remove *)",
+      "PowerShell(vercel remove *)",
+      "Bash(vercel project rm *)",
+      "PowerShell(vercel project rm *)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Read(!.env.example)",
+      "Bash(*drizzle-kit push*)",
+      "PowerShell(*drizzle-kit push*)"
+    ]
+  },
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": ["next-devtools"]
+}
