@@ -61,6 +61,78 @@ pnpm db:migrate && pnpm db:seed   # dev branch only (guarded)
 
 After changing a production or preview variable, redeploy (push a commit) so the new value is used.
 
-## Deploy
+## Runbook
 
-Pushing `main` deploys to production. Vercel runs `pnpm db:migrate:deploy && pnpm build` (see `vercel.json`), so migrations apply before the new code goes live. The full runbook is written in Phase 7.
+### Deploy: production path (default until launch)
+
+1. Work on a local `feat/<slug>` or `fix/<slug>` branch. `pnpm check` after each slice, then `pnpm verify` once (stop `pnpm dev` first; it shares `.next`).
+2. `git push origin HEAD:main` (fast forward only). If it is rejected because `main` moved: `git rebase origin/main`, `pnpm check`, push again.
+3. Vercel builds with `pnpm db:migrate:deploy && pnpm build`: migrations run against production first, then the build. Watch with `vercel ls --prod` (every 20 s, 10 min at most).
+4. `curl https://coffeemate-orcin.vercel.app/api/health` should return `{"ok":true,"db":"up"}`. Check the feature's main route.
+5. `git switch main && git pull --ff-only && git branch -d <branch>`.
+
+If the build fails, production keeps the previous deployment: fix on the branch and push again.
+
+### Deploy: preview path
+
+Use it when the owner says "preview first", or when a change touches a data-changing migration, sign-in/auth, money, prices or payment rules, env vars or infrastructure.
+
+1. `git push -u origin <branch>`. Vercel builds a preview, and the Neon integration creates a database branch for it, so the preview migrates its own copy.
+2. Wait for the preview in `vercel ls`, then `vercel curl <preview-url>/api/health` (previews sit behind Vercel Deployment Protection, which stays on).
+3. Send the owner the preview link and checklist, and stop.
+4. On "merge": run the production path, then `git push origin --delete <branch>` and delete the preview database branch (Neon Console → Branches, or `npx neonctl branches delete <name> --project-id orange-heart-95729427`).
+
+### At launch
+
+1. Wipe the test data from production (orders, creations, saved locations, ledger rows, badges and test accounts) with a reviewed, one-off SQL script run by the owner in the Neon console. Keep the owner's admin account.
+2. Flip the default: CLAUDE.md "Ship" and decision 23 change to **preview first**, and `main` gets branch protection with required CI.
+3. Consider email verification and real OTP before opening sign-up widely (see README "Known limits").
+
+### Roll back
+
+- `vercel rollback` (asks for confirmation) or Vercel dashboard → Deployments → "Instant Rollback" on the last good deployment.
+- Schema changes are additive only, so older code runs fine on the newer schema; no database rollback is needed. Then fix forward on a branch.
+
+### Backups (later)
+
+Neon's free plan keeps a short restore window (point-in-time restore from the console). For real use, add a nightly `pg_dump`:
+
+```bash
+pg_dump "$DATABASE_URL_UNPOOLED" --format=custom --no-owner --file=coffeemate-$(date +%F).dump
+# restore into an empty database:
+pg_restore --no-owner --dbname "$TARGET_URL" coffeemate-YYYY-MM-DD.dump
+```
+
+Run it from a scheduled job (for example a GitHub Actions workflow with the URL as a secret) and keep the dumps off Vercel.
+
+### Rotate keys
+
+- **Auth secret:** re-run the `BETTER_AUTH_SECRET` command above for the environment, then redeploy. Everyone in that environment is signed out.
+- **Database password:** Neon Console → Roles → reset password (or `npx neonctl roles reset-password`), then update `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for that environment (the integration updates production/preview automatically) and redeploy. For dev, re-run the dev URL commands and `vercel env pull`.
+
+### Custom domain
+
+Example: `coffeemate.nyharobotics.com`, whose DNS is on Wix.
+
+1. `vercel domains add coffeemate.nyharobotics.com` (or Project → Settings → Domains).
+2. In Wix DNS add a **CNAME** record: host `coffeemate`, value `cname.vercel-dns.com` (use the exact value Vercel shows).
+3. Wait for Vercel to show "Valid Configuration" (HTTPS is issued automatically).
+4. Set `BETTER_AUTH_URL` for production to the new URL and redeploy; update CLAUDE.md "Ship" and this file.
+
+### Neon branches and limits
+
+- Preview branches count toward Neon's free limit of 10 branches. Delete them after each preview (see above) and check the list now and then: `npx neonctl branches list --project-id orange-heart-95729427`.
+- **When free compute runs out:** Neon suspends compute for the rest of the month. `/api/health` then returns `503 {"ok":false,"db":"down"}`. Options: wait for the monthly reset, or move the integration to the Launch plan (`vercel integration` dashboard → Neon → plan). The dev branch shares the same allowance, so stop heavy local seeding first.
+
+### Upgrade to Vercel Pro
+
+Needed if a real shop uses CoffeeMate (Hobby is non-commercial). Create a Pro team, transfer the project (Project → Settings → Advanced → Transfer), re-check env vars, and re-link locally with `vercel link`.
+
+### Move off Vercel
+
+The app uses no Vercel-only APIs (`attachDatabasePool` is a no-op elsewhere), so it runs on any Node 24 host:
+
+1. Set `output: "standalone"` in `next.config.ts` and build a Docker image (`node .next/standalone/server.js`), or run `pnpm build && pnpm start` on a VPS.
+2. Copy the database: `pg_dump` from Neon (above) and `pg_restore` into the new Postgres.
+3. Set the same env vars (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `ADMIN_EMAILS`).
+4. Run `pnpm db:migrate:deploy` on every deploy before starting the new version.

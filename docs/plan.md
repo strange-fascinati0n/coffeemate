@@ -75,7 +75,7 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
   - [x] 10 · Admin queue and dashboard: status filter + code search, advance button, 20+ metrics in Asia/Manila
   - [x] Look check (390 px and desktop, light and dark, customer and admin), docs, ship
   - Owner to-dos: click through production (checklist in the final report); export AI logs to docs/ai-logs/.
-- [ ] Phase 7 · Wrap-up docs
+- [x] Phase 7 · Wrap-up docs (2026-10-28): runbook in ops.md, full README, documentation report, AI usage
 
 ## Reference tables
 

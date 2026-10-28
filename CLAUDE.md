@@ -11,6 +11,7 @@ Docs (read only what the task needs, Grep first): `docs/plan.md` (brief, roadmap
 - `pnpm dev` · `pnpm typecheck` · `pnpm test` · `pnpm check` (lint + header check + types + tests) · `pnpm verify` (check + build)
 - `pnpm db:generate` (SQL from schema) · `pnpm db:migrate` · `pnpm db:seed` · `pnpm db:studio`: `db:migrate` and `db:seed` refuse any database but `dev`; Vercel's build runs `db:migrate:deploy`.
 - `pnpm env:check`: lists which env vars are set or missing (never values).
+- Look checks: `/api/dev/sign-in?as=admin|customer1|customer2&next=/path` signs in a seed account (dev server only). If Chrome is maximized, load the screen in a 390 px same-origin iframe (allowed in dev only).
 
 ## Where things live
 
