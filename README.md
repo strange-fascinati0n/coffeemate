@@ -24,7 +24,7 @@ It is a solo entry to the **NYHA Junior Dev hackathon** (one week, any AI tool).
 
 ### The Barista Builder (`/build`)
 
-A playable **Barista Table** (Station tab) with a **Barista Lab** (precise sliders) on the same recipe, then a Review screen. On the Station you pick a drink from the menu board, drag beans or tea from the pantry onto the hopper, tap or hold the machine buttons to brew, then drag milk, syrups, foams and toppings over the cup (hold over it to keep pouring). Undo goes back 20 gestures. A stage rail shows Drink → Extraction → Milk → Flavour → Toppings.
+A playable **Barista Table** (Station tab) with a **Barista Lab** (precise sliders) on the same recipe, then a Review screen. On the Station you pick a drink from the menu board, drag beans or tea from the pantry onto the hopper, tap or hold the machine buttons to brew, then drag milk, syrups, foams and toppings from the ring around the cup into it (hold over it to keep pouring); the four corners switch the category. Each item shows its category mark and an ingredient badge. Undo goes back 20 gestures. A stage rail shows Drink → Extraction → Milk → Flavour → Toppings.
 
 1. **Drink**: 29 presets in five tabs (Coffee, Decaf, Tea, Non-Caffeinated, Cold Drinks); `?base=` starts with the classic recipe, otherwise the cup starts empty ("Use classic recipe" fills it).
 2. **Extraction**: hot water and the concentrate, after the right ingredient is in the hopper (espresso shown as shots: "1 shot = 30 ml").

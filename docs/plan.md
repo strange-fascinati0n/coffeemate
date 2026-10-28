@@ -77,6 +77,7 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
   - Owner to-dos: click through production (checklist in the final report); export AI logs to docs/ai-logs/.
 - [x] Phase 7 · Wrap-up docs (2026-10-28): runbook in ops.md, full README, documentation report, AI usage
 - [x] Barista Table (2026-10-28): `/build` is a playable Station (pantry → hopper, hold to brew, drag-pour) plus a Barista Lab of sliders on one recipe; undo 20 deep. No migration. Owner to-do: real-phone touch check.
+- [x] Station ring (2026-10-28): shelf items circle the cup (categories in the corners), category marks + ingredient badges on equipment, Lab in two flowing columns, receipt QR centred. No migration.
 
 ## Reference tables
 
