@@ -1,4 +1,4 @@
-// Barista Lab: a precise slider for every ingredient, same rules as the station.
+// Barista Lab: one precise slider per ingredient, station rules.
 "use client";
 
 import type { ReactNode } from "react";

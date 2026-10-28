@@ -1,4 +1,4 @@
-// Barista Builder shell: one recipe shared by the Station, the Lab and Review.
+// Builder shell: one recipe shared by Station, Lab and Review.
 "use client";
 
 import {
