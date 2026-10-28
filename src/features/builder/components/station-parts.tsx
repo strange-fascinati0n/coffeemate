@@ -1,4 +1,4 @@
-// Station pieces: machine, pantry, shelf, stage rail, bubble, drag ghost.
+// Station pieces: machine, pantry, shelf ring, stage rail, bubble, ghost.
 "use client";
 
 import { Check, Droplets, Lock, Thermometer } from "lucide-react";
@@ -19,7 +19,7 @@ import {
   type StationItem,
 } from "../station";
 import type { Ghost } from "../hooks/use-drag-pour";
-import { ItemArt, PantryArt } from "./station-art";
+import { CATEGORY_ICON, ItemArt, PantryArt } from "./station-art";
 
 type BindProps = {
   onPointerDown: (e: PointerEvent<HTMLElement>) => void;
@@ -31,6 +31,9 @@ type BindProps = {
 /** Shared classes for draggable equipment (no selection, no iOS callout). */
 export const DRAGGABLE =
   "select-none [-webkit-touch-callout:none] [-webkit-user-select:none] touch-pan-x";
+/** For items that drag in any direction (the ring does not scroll). */
+const DRAGGABLE_ANY =
+  "select-none [-webkit-touch-callout:none] [-webkit-user-select:none] touch-none";
 
 // ---- Machine -------------------------------------------------------------------
 
@@ -73,7 +76,7 @@ export function Machine({
     <div
       key={pulseKey}
       className={cn(
-        "flex flex-col gap-2 rounded-2xl border bg-[color-mix(in_oklab,var(--card-solid)_80%,var(--muted))] p-2",
+        "grid grid-cols-2 gap-2 rounded-2xl border bg-[color-mix(in_oklab,var(--card-solid)_80%,var(--muted))] p-2 wide:flex wide:flex-col",
         pulseKey > 0 && "animate-[cm-pop_420ms_ease-out]",
       )}
       aria-label="Coffee machine"
@@ -82,7 +85,7 @@ export function Machine({
       <div
         ref={hopperRef}
         className={cn(
-          "flex min-h-16 items-center gap-2 rounded-xl border-2 border-dashed px-2 transition-colors",
+          "col-span-2 flex min-h-14 items-center gap-2 rounded-xl border-2 border-dashed px-2 transition-colors",
           hopperHot
             ? "border-primary bg-primary/10"
             : loadedItem
@@ -139,7 +142,7 @@ export function Machine({
         <Droplets className="size-4" aria-hidden />
         <span className="line-clamp-2 text-left leading-tight">{label}</span>
       </button>
-      <p className="text-[10px] leading-tight text-muted-foreground">
+      <p className="col-span-2 text-[10px] leading-tight text-muted-foreground">
         Tap for one step, hold to pour.
       </p>
     </div>
@@ -183,7 +186,7 @@ export function Pantry({
               )}
               {...bind(p)}
             >
-              <PantryArt item={p} size={34} />
+              <PantryArt item={p} size={40} />
               <span className="line-clamp-2 text-[10px] leading-tight font-medium">{p.label}</span>
             </button>
           </li>
@@ -193,7 +196,7 @@ export function Pantry({
   );
 }
 
-// ---- Shelf ---------------------------------------------------------------------
+// ---- Shelf ring ----------------------------------------------------------------
 
 export type ShelfTab = "dairy" | "syrup" | "foam" | "topping";
 export const SHELF_TABS: { id: ShelfTab; label: string }[] = [
@@ -203,7 +206,23 @@ export const SHELF_TABS: { id: ShelfTab; label: string }[] = [
   { id: "topping", label: "Toppings" },
 ];
 
-export function Shelf({
+const CORNERS = ["top-0 left-0", "top-0 right-0", "bottom-0 left-0", "bottom-0 right-0"];
+/** Ring radius as a share of the table's width. */
+const RING_R = 37;
+
+/** Evenly spaced points on the ring, offset half a step so none sits on a corner. */
+export function ringPositions(n: number): { left: number; top: number }[] {
+  const step = 360 / n;
+  return Array.from({ length: n }, (_, i) => {
+    const a = ((-90 + step / 2 + i * step) * Math.PI) / 180;
+    // Rounded so server and client render the same style string.
+    const round = (v: number) => Math.round(v * 100) / 100;
+    return { left: round(50 + RING_R * Math.cos(a)), top: round(50 + RING_R * Math.sin(a)) };
+  });
+}
+
+/** The cup in the middle, the open category's items around it, categories in the corners. */
+export function ShelfRing({
   tab,
   setTab,
   recipe,
@@ -211,6 +230,7 @@ export function Shelf({
   bind,
   disabled,
   activeId,
+  children,
 }: {
   tab: ShelfTab;
   setTab: (t: ShelfTab) => void;
@@ -219,33 +239,49 @@ export function Shelf({
   bind: (item: StationItem) => BindProps;
   disabled: boolean;
   activeId: string | null;
+  children: ReactNode;
 }) {
   const items = ALL_ITEMS.filter((i) => i.group === tab);
+  const spots = ringPositions(items.length);
   return (
-    <section aria-label="Shelf" className="min-w-0">
+    <section
+      aria-label="Shelf"
+      className="relative mx-auto aspect-square w-full max-w-[24rem] wide:max-w-[min(26rem,calc(100dvh-6rem))]"
+    >
       <div
-        role="tablist"
-        aria-label="Shelf"
-        className="mb-1.5 grid grid-cols-4 gap-1 rounded-2xl bg-muted p-1"
-      >
-        {SHELF_TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
-            className={cn(
-              "min-h-10 rounded-xl text-xs font-medium",
-              tab === t.id ? "bg-card-solid shadow-sm" : "text-muted-foreground",
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
+        aria-hidden
+        className="absolute inset-[6%] rounded-full border border-dashed border-border/70"
+      />
+      <div role="tablist" aria-label="Shelf" className="contents">
+        {SHELF_TABS.map((t, i) => {
+          const Icon = CATEGORY_ICON[t.id];
+          const on = tab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTab(t.id)}
+              className={cn(
+                "absolute z-10 flex size-14 flex-col items-center justify-center gap-0.5 rounded-2xl border text-[10px] font-semibold transition-colors",
+                CORNERS[i],
+                on
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  : "bg-card-solid/80 text-muted-foreground",
+              )}
+            >
+              <Icon className="size-4" aria-hidden />
+              {t.label}
+            </button>
+          );
+        })}
       </div>
-      <ul className="-mx-4 no-scrollbar flex gap-2 overflow-x-auto px-4 pb-1" role="tabpanel">
-        {items.map((item) => {
+      <div className="absolute inset-[26%] flex flex-col items-center justify-center">
+        {children}
+      </div>
+      <ul role="tabpanel" aria-label={SHELF_TABS.find((t) => t.id === tab)!.label}>
+        {items.map((item, i) => {
           const meta = itemMeta(item);
           const amount = recipe ? itemAmount(recipe, item) : 0;
           const lock =
@@ -255,37 +291,43 @@ export function Shelf({
           const premium = "key" in item ? premiumLabel(item.key) : null;
           const id = itemId(item);
           return (
-            <li key={id} className="shrink-0">
+            <li
+              key={id}
+              className="absolute -translate-x-1/2 -translate-y-1/2 motion-safe:animate-[cm-bubble_220ms_ease-out]"
+              style={{ left: `${spots[i].left}%`, top: `${spots[i].top}%` }}
+            >
               <button
                 type="button"
                 disabled={disabled}
                 aria-label={`${meta.label}${amount ? `, ${amountText(amount, meta.unit)} in the cup` : ""}${lock ? `. ${lock}` : ""}. Tap to add ${amountText(meta.step, meta.unit)}, or drag over the cup to pour.`}
                 className={cn(
-                  DRAGGABLE,
-                  "relative flex min-h-11 w-[4.75rem] flex-col items-center gap-0.5 rounded-2xl border p-1.5 text-center disabled:opacity-40",
-                  amount > 0 && "border-primary/50 bg-primary/5",
+                  DRAGGABLE_ANY,
+                  "relative flex w-[3.6rem] flex-col items-center gap-0.5 rounded-2xl border bg-card-solid/80 p-1 text-center shadow-sm disabled:opacity-40 sm:w-[4.1rem] [&>svg]:size-10 sm:[&>svg]:size-[46px]",
+                  amount > 0 && "border-primary/60 bg-primary/10",
                   lock && "opacity-60",
                   activeId === id && "opacity-30",
                 )}
                 {...bind(item)}
               >
-                <ItemArt item={item} size={38} />
+                <ItemArt item={item} size={46} />
                 <span className="line-clamp-2 text-[10px] leading-tight font-medium">
-                  {meta.label.replace(" (unsweetened)", "")}
+                  {meta.label.replace(" (unsweetened)", "").replace(" syrup", "")}
                 </span>
-                <span className="text-[10px] text-muted-foreground tabular-nums">
-                  {amount ? amountText(amount, meta.unit) : " "}
-                </span>
+                {amount ? (
+                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 rounded-full bg-primary px-1.5 text-[9px] font-semibold whitespace-nowrap text-primary-foreground tabular-nums">
+                    {amountText(amount, meta.unit)}
+                  </span>
+                ) : null}
                 {lock ? (
                   <span
-                    className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-muted"
+                    className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-muted"
                     title={lock}
                   >
                     <Lock className="size-3" aria-hidden />
                   </span>
                 ) : premium ? (
                   <span
-                    className="absolute -top-1 right-0 rounded-full bg-gold/25 px-1 text-[9px] font-semibold text-gold-ink"
+                    className="absolute -right-1.5 -bottom-1 rounded-full bg-gold/25 px-1 text-[9px] font-semibold text-gold-ink"
                     title={`Premium ${premium}`}
                   >
                     {premium.replace(" flat", "")}

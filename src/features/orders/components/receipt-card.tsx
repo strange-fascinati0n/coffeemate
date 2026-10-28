@@ -180,7 +180,7 @@ export async function ReceiptCard({ order, exp }: { order: OrderWithItems; exp: 
 
       <section className="flex flex-col items-center gap-1 border-t border-dashed pt-4">
         <div
-          className="size-40 overflow-hidden rounded-xl bg-white p-1"
+          className="size-40 overflow-hidden rounded-xl bg-white p-1 [&>svg]:block [&>svg]:size-full"
           role="img"
           aria-label={`QR code for order ${order.code}`}
           dangerouslySetInnerHTML={{ __html: qr }}
@@ -188,7 +188,9 @@ export async function ReceiptCard({ order, exp }: { order: OrderWithItems; exp: 
         <p className="text-xs text-muted-foreground">
           {order.fulfilment === "pickup" ? "Pick-up code" : "Handoff code"}
         </p>
-        <p className="font-mono text-xl font-semibold tracking-[0.3em]">{order.pickupCode}</p>
+        <p className="pl-[0.3em] font-mono text-xl font-semibold tracking-[0.3em]">
+          {order.pickupCode}
+        </p>
       </section>
     </article>
   );

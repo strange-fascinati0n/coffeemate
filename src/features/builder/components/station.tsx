@@ -1,4 +1,4 @@
-// The Barista Table: menu board, machine, live cup, pantry and shelf.
+// The Barista Table: menu board, machine, cup in a shelf ring, pantry.
 "use client";
 
 import { ChevronDown, Sparkles } from "lucide-react";
@@ -20,7 +20,14 @@ import {
 import { MenuBoard } from "./menu-board";
 import { PantryArt, ItemArt, itemColor } from "./station-art";
 import { StationCup } from "./station-cup";
-import { DragGhost, Machine, Pantry, Shelf, SpeechBubble, type ShelfTab } from "./station-parts";
+import {
+  DragGhost,
+  Machine,
+  Pantry,
+  ShelfRing,
+  SpeechBubble,
+  type ShelfTab,
+} from "./station-parts";
 
 const WATER: StationItem = { group: "water" };
 const CONCENTRATE: StationItem = { group: "concentrate" };
@@ -152,7 +159,7 @@ export function Station(props: Props) {
                 ) : null}
                 <div className="ml-auto desk:hidden">{props.hudPill}</div>
               </div>
-              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 wide:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] wide:items-start">
+              <div className="flex flex-col gap-3 wide:grid wide:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] wide:items-center">
                 <Machine
                   preset={preset}
                   loadedItem={loadedItem}
@@ -166,22 +173,32 @@ export function Station(props: Props) {
                   disabled={!chosen}
                   pulseKey={props.machinePulse}
                 />
-                <div className="flex min-w-0 flex-col items-center">
-                  <div
-                    className="h-3 w-10 rounded-b-md bg-foreground/60"
-                    aria-hidden
-                    title="Spout"
-                  />
-                  <StationCup
-                    ref={cupRef}
+                <div className="flex min-w-0 flex-col items-center gap-2">
+                  <ShelfRing
+                    tab={props.shelfTab}
+                    setTab={props.setShelfTab}
                     recipe={recipe}
-                    pouringColor={pouringColor}
-                    shakeKey={actions.shakeKey}
-                    reducedMotion={reducedMotion}
-                    title={props.name}
-                    className="w-full max-w-[11rem] wide:max-w-[10rem]"
-                  />
-                  <div className="mt-1 w-full max-w-[12rem]">
+                    level={level}
+                    disabled={!chosen}
+                    activeId={ghost && !ghost.returning ? ghost.id : null}
+                    bind={(item) =>
+                      drag.bind(
+                        { id: itemId(item), kind: "shelf", intervalMs: pourInterval(item) },
+                        !chosen,
+                      )
+                    }
+                  >
+                    <StationCup
+                      ref={cupRef}
+                      recipe={recipe}
+                      pouringColor={pouringColor}
+                      shakeKey={actions.shakeKey}
+                      reducedMotion={reducedMotion}
+                      title={props.name}
+                      className="w-[72%]"
+                    />
+                  </ShelfRing>
+                  <div className="w-full max-w-[14rem]">
                     <div className="mb-0.5 flex justify-between text-[11px]">
                       <span
                         className={cn(
@@ -224,17 +241,6 @@ export function Station(props: Props) {
           loadedKind={actions.loaded ? (preset?.concentrate ?? null) : null}
           bind={(p) =>
             drag.bind({ id: `pantry:${p.kind}`, kind: "pantry", intervalMs: 0 }, !chosen)
-          }
-        />
-        <Shelf
-          tab={props.shelfTab}
-          setTab={props.setShelfTab}
-          recipe={recipe}
-          level={level}
-          disabled={!chosen}
-          activeId={ghost && !ghost.returning ? ghost.id : null}
-          bind={(item) =>
-            drag.bind({ id: itemId(item), kind: "shelf", intervalMs: pourInterval(item) }, !chosen)
           }
         />
       </div>

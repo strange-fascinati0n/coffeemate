@@ -115,8 +115,8 @@ export function Lab({
   const baseHint = locked ? "Pour your base first." : null;
 
   return (
-    <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
-      <div className="lg:col-span-2 desk:hidden">{hud}</div>
+    <div className="space-y-3 lg:columns-2 lg:gap-3 lg:space-y-0 [&>*]:break-inside-avoid lg:[&>*]:mb-3">
+      <div className="lg:[column-span:all] desk:hidden">{hud}</div>
       {group(
         "Extraction",
         <>

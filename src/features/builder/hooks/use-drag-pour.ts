@@ -166,7 +166,8 @@ function createDragEngine(setGhost: (g: Ghost | null) => void) {
     if (s.phase === "armed") {
       const dx = Math.abs(e.clientX - s.startX);
       const dy = Math.abs(e.clientY - s.startY);
-      if (!s.touch && Math.max(dx, dy) > PULL_PX) pickUp();
+      // Only the pantry row scrolls sideways; everything else picks up in any direction.
+      if ((!s.touch || s.spec.kind === "shelf") && Math.max(dx, dy) > PULL_PX) pickUp();
       else if (dy > PULL_PX && dy > dx) pickUp();
       else if (dx > PULL_PX && dx >= dy) end(false); // touch, horizontal: let the row scroll
     }
