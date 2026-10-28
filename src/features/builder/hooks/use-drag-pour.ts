@@ -1,4 +1,4 @@
-// Pointer-event drag engine: pick up, pour over the cup, drop on the hopper.
+// Pointer drag engine: pick up, pour over the cup, drop on hopper.
 "use client";
 
 import { useEffect, useState, type PointerEvent, type RefObject } from "react";
