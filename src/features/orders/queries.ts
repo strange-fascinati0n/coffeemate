@@ -54,14 +54,14 @@ export async function getOrderForAdmin(orderId: string): Promise<OrderWithItems 
   return full ? { ...full, customerName: row.customerName } : null;
 }
 
-/** Last few distinct drinks the user ordered (for "Order again"). */
-export async function recentDistinctDrinks(userId: string, limit = 3) {
+/** Recent ordered drinks (newest first) for the "Order again" picker. */
+export async function recentOrderedDrinks(userId: string, limit = 30) {
   const rows = await db
     .select({ name: orderItems.name, recipe: orderItems.recipe, createdAt: orderItems.createdAt })
     .from(orderItems)
     .innerJoin(orders, eq(orders.id, orderItems.orderId))
     .where(eq(orders.userId, userId))
     .orderBy(desc(orderItems.createdAt))
-    .limit(30);
+    .limit(limit);
   return rows;
 }

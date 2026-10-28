@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeSegmented } from "@/components/theme-toggle";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ROLE_LABEL } from "@/features/accounts/service";
 import { LocationsSection } from "@/features/locations/components/locations-section";
 import { listLocations } from "@/features/locations/queries";
@@ -55,6 +57,9 @@ export default async function MePage() {
               Appearance
             </h2>
             <ThemeSegmented />
+            <Button asChild variant="outline" className="h-11">
+              <Link href="/?intro=1">Replay intro</Link>
+            </Button>
           </section>
           <SignOutButton />
         </div>
