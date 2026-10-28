@@ -36,10 +36,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
     <>
       <PageHeader title="Orders" subtitle={`${rows.length} shown`} />
       <div className="mb-4 space-y-3">
-        <nav
-          aria-label="Filter by status"
-          className="-mx-4 no-scrollbar flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
-        >
+        <nav aria-label="Filter by status" className="flex flex-wrap gap-2">
           {FILTERS.map((f) => {
             const active = (status ?? "all") === f.value;
             return (
@@ -67,7 +64,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
             name="q"
             type="search"
             defaultValue={q}
-            placeholder="Order code (CM-0001) or pick-up code"
+            placeholder="Order or pick-up code (CM-0001)"
             aria-label="Search orders"
             className="h-11 pl-9 text-base"
             autoCapitalize="characters"

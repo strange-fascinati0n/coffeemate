@@ -1,7 +1,7 @@
 // Station pieces: machine, pantry, shelf ring, stage rail, bubble, ghost.
 "use client";
 
-import { Check, Coffee, Lock, Thermometer } from "lucide-react";
+import { Check, Coffee, Lock, Snowflake, Thermometer } from "lucide-react";
 import { CONCENTRATE_COLOR } from "@/components/cup-illustration";
 import type { PointerEvent, ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
@@ -147,8 +147,14 @@ export function Machine({
         {/* Buttons */}
         <div className="grid w-full grid-cols-2 gap-2">
           <MachineButton
-            label="Hot water"
-            icon={<Thermometer className="size-5" aria-hidden />}
+            label={itemMeta({ group: "water" }, preset).label}
+            icon={
+              preset?.iced ? (
+                <Snowflake className="size-5" aria-hidden />
+              ) : (
+                <Thermometer className="size-5" aria-hidden />
+              )
+            }
             pressed={waterPouring}
             lit={!disabled}
             disabled={disabled}

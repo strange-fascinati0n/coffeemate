@@ -35,7 +35,7 @@ paths:
 - The Vercel Neon integration installs agent skills into `.agents/` and `.claude/skills/`; they were removed (no skills at init).
 - `pg` warns that `sslmode=require` is treated as `verify-full`; harmless with Neon's valid certificates.
 - Avoid big multi-line heredocs in the Bash tool on Windows; write files with the Write tool.
-- Next 16.4 dev on Windows: with `logging.browserToTerminal` on, each browser log line is written to `.next/dev/logs`, the watcher recompiles and the page reloads forever. The trigger is the dev log file written by Next's built-in MCP server (`logging: false` does not stop it). `next.config.ts` sets `experimental.mcpServer: false`, so the next-devtools `get_errors` tool is unavailable: read the browser console instead.
+- Next 16.4 dev: a top-level tab that has had a runtime or hydration error full-reloads on every Turbopack rebuild message, and each reload triggers the next one (a loop of "✓ Compiled in 1ms"). Neither `logging: false` nor turning off the MCP server stops it. Do look checks in frames on a non-Next page (open `/manifest.webmanifest`, add iframes); framed pages don't loop and `get_errors` still works.
 - Claude in Chrome cannot resize a maximized window; un-maximize it for 390 px checks.
 - next-themes 0.4.6 + React 19.3 logs "Encountered a script tag while rendering React component" in dev. It is the theme script and is harmless.
 - Postgres `GROUP BY` must match the SELECT expression exactly. Drizzle binds `${value}` as a new parameter each time, so constants inside grouped expressions (time zone names) go in with `sql.raw`.

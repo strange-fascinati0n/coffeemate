@@ -29,7 +29,10 @@ export function StatTile({ label, value, hint }: { label: string; value: string;
   return (
     <div className="glass min-w-0 rounded-3xl border p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="truncate text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+      {/* Shrinks on phones and wraps rather than cutting a peso amount off. */}
+      <p className="text-lg leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] tabular-nums sm:text-2xl">
+        {value}
+      </p>
       {hint ? <p className="truncate text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );

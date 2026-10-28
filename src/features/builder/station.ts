@@ -56,10 +56,15 @@ export function itemId(item: StationItem): string {
   return "key" in item ? `${item.group}:${item.key}` : item.group;
 }
 
+/** Iced drinks are made with cold water, everything else with hot. */
+export function waterLabel(preset?: Preset): "Hot water" | "Cold water" {
+  return preset?.iced ? "Cold water" : "Hot water";
+}
+
 export function itemMeta(item: StationItem, preset?: Preset): ItemMeta {
   switch (item.group) {
     case "water":
-      return { label: "Hot water", unit: "ml", step: WATER_META.step, max: WATER_META.max };
+      return { label: waterLabel(preset), unit: "ml", step: WATER_META.step, max: WATER_META.max };
     case "concentrate":
       return {
         label: preset ? CONCENTRATE_META[preset.concentrate].label : "Concentrate",
@@ -401,7 +406,7 @@ export function machineStatus(
   const preset = recipe ? getPreset(recipe.baseId) : undefined;
   if (!recipe || !preset) return { mode: "off", text: "Pick a drink" };
   const label = CONCENTRATE_META[preset.concentrate].label;
-  if (opts.pouring === "water") return { mode: "pouring", text: "Hot water…" };
+  if (opts.pouring === "water") return { mode: "pouring", text: `${waterLabel(preset)}…` };
   if (opts.pouring === "concentrate")
     return { mode: "pouring", text: `Pouring ${label.toLowerCase()}…` };
   if (baseIsPoured(recipe)) return { mode: "done", text: "Base done ✓" };

@@ -10,6 +10,7 @@ import {
 } from "./catalog";
 import { validateRecipe } from "./recipe";
 import {
+  addedMessage,
   addOnsLocked,
   ALL_ITEMS,
   canAdd,
@@ -333,5 +334,20 @@ describe("machineStatus", () => {
   it("names the drink's own concentrate", () => {
     const matcha = emptyRecipe("iced-matcha-latte")!;
     expect(machineStatus(matcha, { loaded: true, pouring: null }).text).toBe("Ready · Matcha base");
+  });
+});
+
+describe("water label", () => {
+  const water: StationItem = { group: "water" };
+  it("is hot for hot drinks and cold for iced ones", () => {
+    expect(itemMeta(water, getPreset("cafe-latte")).label).toBe("Hot water");
+    expect(itemMeta(water, getPreset("cold-brew")).label).toBe("Cold water");
+    expect(itemMeta(water, getPreset("iced-americano")).label).toBe("Cold water");
+  });
+  it("follows the drink on the machine display and in the added message", () => {
+    const iced = emptyRecipe("iced-americano")!;
+    expect(machineStatus(iced, { loaded: false, pouring: "water" }).text).toBe("Cold water…");
+    expect(addedMessage(iced, water, 50)).toContain("cold water");
+    expect(addedMessage(emptyRecipe("cafe-latte")!, water, 50)).toContain("hot water");
   });
 });

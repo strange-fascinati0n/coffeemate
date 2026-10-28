@@ -78,7 +78,8 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
 - [x] Phase 7 · Wrap-up docs (2026-10-28): runbook in ops.md, full README, documentation report, AI usage
 - [x] Barista Table (2026-10-28): `/build` is a playable Station (pantry → hopper, hold to brew, drag-pour) plus a Barista Lab of sliders on one recipe; undo 20 deep. No migration. Owner to-do: real-phone touch check.
 - [x] Station ring (2026-10-28): shelf items circle the cup (categories in the corners), category marks + ingredient badges on equipment, Lab in two flowing columns, receipt QR centred. No migration.
-- [x] Coffee machine (2026-10-28): the Station machine is an illustrated espresso machine (glass hopper, display from `machineStatus()`, push buttons, portafilter drip, drip tray). No migration. Dev: Next's MCP server is off (its dev log caused a reload loop), so look for page errors in the browser console.
+- [x] Coffee machine (2026-10-28): the Station machine is an illustrated espresso machine (glass hopper, display from `machineStatus()`, push buttons, portafilter drip, drip tray). No migration.
+- [x] Cold water and admin formatting (2026-10-28): iced drinks use "Cold water" (machine, display, Lab); admin tabs sized to fit on desktop, stat figures never cut off, order filters wrap on phones. No migration.
 - [x] Finalized (2026-10-28). Owner to-dos: real-phone check of the Station; export AI logs to docs/ai-logs/; before launch, add email verification and wipe test data (ops.md "At launch").
 
 ## Reference tables
