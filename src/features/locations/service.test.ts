@@ -37,3 +37,12 @@ describe("saved locations", () => {
     expect(nextDefaultAfterArchive([])).toBeNull();
   });
 });
+
+describe("placeTitle", () => {
+  it("skips the label when the name already says it", async () => {
+    const { placeTitle } = await import("./service");
+    expect(placeTitle("Office", "office")).toBe("Office");
+    expect(placeTitle("BGC office", "office")).toBe("BGC office (Office)");
+    expect(placeTitle("Dorm", "campus")).toBe("Dorm (Campus-Dorm)");
+  });
+});

@@ -5,7 +5,7 @@ import type { Recipe } from "@/features/builder/catalog";
 import { sumMacros, type Macros } from "@/features/builder/nutrition";
 import { recipeSummary } from "@/features/builder/recipe";
 import { branchName, estimatePickup, PAYMENT_LABEL } from "@/features/checkout/service";
-import { labelText } from "@/features/locations/service";
+import { placeTitle } from "@/features/locations/service";
 import { levelForExp } from "@/features/rewards/levels";
 import { beansValueCentavos } from "@/features/rewards/service";
 import { formatDate, formatDateTime, formatMoney, formatTime, plural } from "@/lib/format";
@@ -82,7 +82,7 @@ export async function ReceiptCard({ order, exp }: { order: OrderWithItems; exp: 
         ) : (
           <>
             <p className="font-medium">
-              Delivery · {order.deliveryName} ({labelText(order.deliveryLabel ?? "other")})
+              Delivery · {placeTitle(order.deliveryName ?? "", order.deliveryLabel ?? "other")}
             </p>
             <p className="break-words text-muted-foreground">
               {order.deliveryAddressLine}, {order.deliveryBarangay}, {order.deliveryCity}

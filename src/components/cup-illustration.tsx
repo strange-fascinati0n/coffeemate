@@ -342,7 +342,7 @@ export function CupIllustration({
       <path
         d={cupPath()}
         fill="none"
-        stroke={iced ? "rgb(255 255 255 / 0.6)" : "#e8dfd2"}
+        stroke={iced ? "rgb(255 255 255 / 0.6)" : "#cdb8a1"}
         strokeWidth="2.5"
       />
       <line

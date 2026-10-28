@@ -10,7 +10,7 @@ import { AdvanceButton } from "@/features/admin/components/advance-button";
 import type { Recipe } from "@/features/builder/catalog";
 import { formatAmount, ingredientRows } from "@/features/builder/recipe";
 import { branchName, estimatePickup, PAYMENT_LABEL } from "@/features/checkout/service";
-import { labelText } from "@/features/locations/service";
+import { placeTitle } from "@/features/locations/service";
 import { OrderProgress, StatusChip } from "@/features/orders/components/order-status";
 import { getOrderForAdmin } from "@/features/orders/queries";
 import { advanceLabel } from "@/features/orders/service";
@@ -88,7 +88,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
             </p>
           ) : (
             <p className="break-words text-muted-foreground">
-              {order.deliveryName} ({labelText(order.deliveryLabel ?? "other")}) ·{" "}
+              {placeTitle(order.deliveryName ?? "", order.deliveryLabel ?? "other")} ·{" "}
               {order.deliveryAddressLine}, {order.deliveryBarangay}, {order.deliveryCity}
               {order.deliveryLandmark ? ` · ${order.deliveryLandmark}` : ""}
             </p>

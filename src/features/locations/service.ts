@@ -43,3 +43,9 @@ export function nextDefaultAfterArchive<
   const newest = [...remaining].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
   return newest?.id ?? null;
 }
+
+/** "Office" rather than "Office (Office)" when the name already says the label. */
+export function placeTitle(name: string, label: string): string {
+  const text = labelText(label);
+  return name.trim().toLowerCase() === text.toLowerCase() ? name : `${name} (${text})`;
+}

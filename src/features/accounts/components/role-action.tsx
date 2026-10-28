@@ -35,7 +35,7 @@ export function RoleAction({
 
   if (disabledReason) {
     return (
-      <div className="flex flex-col items-start gap-1 sm:items-end">
+      <div className="flex flex-col items-stretch gap-1 sm:items-end">
         <Button
           variant="outline"
           size="sm"

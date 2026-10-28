@@ -386,9 +386,11 @@ export function CheckoutView({ level, beans, coinsCentavos, locations }: Props) 
                         <span className="min-w-0 text-sm">
                           <span className="block font-medium break-words">
                             {l.name}{" "}
-                            <span className="font-normal text-muted-foreground">
-                              · {labelText(l.label)}
-                            </span>
+                            {l.name.toLowerCase() !== labelText(l.label).toLowerCase() ? (
+                              <span className="font-normal text-muted-foreground">
+                                · {labelText(l.label)}
+                              </span>
+                            ) : null}
                           </span>
                           <span className="block break-words text-muted-foreground">
                             {l.addressLine}, {l.barangay}, {l.city}

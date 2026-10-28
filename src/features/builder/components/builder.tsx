@@ -115,7 +115,7 @@ export function Builder({
   const liquid = recipe ? liquidMl(recipe) : 0;
   const remaining = CUP_CAPACITY_ML - liquid;
   const full = remaining <= 0;
-  const steps = stepState(recipe, Math.min(step, 5), furthest);
+  const steps = stepState(recipe, step, furthest);
   const name = recipe
     ? initialName && recipe === initialRecipe
       ? initialName
@@ -155,6 +155,14 @@ export function Builder({
     }
     setSheetOpen(true);
   }
+
+  // Starting straight at Step 2 (e.g. ?base=) counts as reaching it for the first time.
+  useEffect(() => {
+    if (!initialRecipe) return;
+    const id = requestAnimationFrame(() => maybeOpenSheet());
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once on mount
+  }, []);
 
   function next() {
     const target = step + 1;
@@ -268,7 +276,12 @@ export function Builder({
         {/* Cup + capacity (phone: top; desktop: middle column) */}
         <section className="glass order-1 rounded-3xl border p-4 lg:sticky lg:top-20 lg:order-2">
           <div className="flex justify-center">
-            <CupIllustration recipe={recipe} size={200} title={name || "Empty cup"} />
+            <CupIllustration
+              recipe={recipe}
+              size={200}
+              title={name || "Empty cup"}
+              className="h-auto w-32 sm:w-40 lg:w-[200px]"
+            />
           </div>
           <p className="mt-1 text-center text-sm font-medium break-words">
             {name || "Pick a base to start"}
@@ -417,7 +430,7 @@ export function Builder({
 
           {step === 5 && recipe ? (
             <StepShell title="Step 5 · Foam & Toppings" hint={stepEmpty ? zeroHint[5] : null}>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
                 {FOAM_KEYS.map((k) => (
                   <LayerTile
                     key={k}
@@ -489,7 +502,7 @@ export function Builder({
 
           {/* Back / Next */}
           {step <= 5 ? (
-            <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 mt-4 flex gap-2 border-t bg-card-solid/90 px-4 pt-3 pb-3 backdrop-blur md:bottom-0 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 -mx-4 mt-4 flex gap-2 border-t bg-card-solid/90 px-4 pt-3 pb-3 backdrop-blur md:bottom-0 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
               <Button
                 variant="outline"
                 size="lg"

@@ -37,3 +37,6 @@ paths:
 - Avoid big multi-line heredocs in the Bash tool on Windows; write files with the Write tool.
 - Next 16.4 dev on Windows: with `logging.browserToTerminal` on, each browser log line is written to `.next/dev/logs`, the watcher recompiles and the page reloads forever. It is set to `false` in `next.config.ts`.
 - Claude in Chrome cannot resize a maximized window; un-maximize it for 390 px checks.
+- next-themes 0.4.6 + React 19.3 logs "Encountered a script tag while rendering React component" in dev. It is the theme script and is harmless.
+- Postgres `GROUP BY` must match the SELECT expression exactly. Drizzle binds `${value}` as a new parameter each time, so constants inside grouped expressions (time zone names) go in with `sql.raw`.
+- For 390 px look checks with a maximized Chrome, the dev server allows same-origin framing (`next.config.ts`, development only), and the screen is loaded in a 390 px iframe.

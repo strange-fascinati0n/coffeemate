@@ -96,9 +96,11 @@ export function LocationsSection({ locations }: { locations: LocationView[] }) {
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-1.5 font-medium">
                     <span className="break-words">{l.name}</span>
-                    <span className="text-xs font-normal text-muted-foreground">
-                      {labelText(l.label)}
-                    </span>
+                    {l.name.toLowerCase() !== labelText(l.label).toLowerCase() ? (
+                      <span className="text-xs font-normal text-muted-foreground">
+                        {labelText(l.label)}
+                      </span>
+                    ) : null}
                     {l.isDefault ? <Badge variant="secondary">Default</Badge> : null}
                   </p>
                   <p className="text-sm break-words text-muted-foreground">

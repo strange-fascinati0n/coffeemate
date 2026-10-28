@@ -33,7 +33,7 @@ export function LayerTile({
 
   if (locked) {
     return (
-      <div className="flex min-h-24 flex-col justify-between rounded-2xl border border-dashed bg-muted/40 p-3 text-muted-foreground">
+      <div className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-dashed bg-muted/40 p-3 text-muted-foreground sm:min-h-24 sm:flex-col sm:items-start">
         <span className="text-sm font-medium">{label}</span>
         <span className="flex items-center gap-1.5 text-xs">
           <Lock className="size-4" aria-hidden />
@@ -46,7 +46,7 @@ export function LayerTile({
   return (
     <div
       className={cn(
-        "flex min-h-24 flex-col justify-between gap-2 rounded-2xl border p-3 transition-colors",
+        "flex min-h-16 items-center justify-between gap-3 rounded-2xl border p-3 transition-colors sm:min-h-24 sm:flex-col sm:items-stretch",
         active ? "border-primary/60 bg-primary/10" : "bg-card-solid/60",
       )}
     >
@@ -64,7 +64,7 @@ export function LayerTile({
           {premium ? ` · ${premium}` : ""}
         </p>
       </div>
-      <div className="flex items-center justify-between gap-1">
+      <div className="flex shrink-0 items-center gap-1 sm:justify-between">
         <Button
           type="button"
           variant="outline"
@@ -77,7 +77,7 @@ export function LayerTile({
           <Minus aria-hidden />
         </Button>
         <span
-          className="min-w-14 text-center text-sm font-semibold tabular-nums"
+          className="min-w-12 text-center text-sm font-semibold whitespace-nowrap tabular-nums"
           aria-live="polite"
         >
           {value} {unitText}
