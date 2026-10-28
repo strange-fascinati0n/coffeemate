@@ -38,3 +38,7 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **34 · Rate limits** (default): sign-in 5 per minute, sign-up 3 per minute per IP, stored in the database.
 - **35 · Temporary password charset** (default): 16 characters without look-alikes (0/O, 1/l/I) or `#`, quotes and spaces, so values are safe in `.env` files.
 - **36 · WCAG contrast** (default): brand colours unchanged; foregrounds adjusted. Light: Chestnut `#1C100B` text on Burnt Sienna buttons (5.2:1; white is 3.6:1, Cocoa 4.2:1); brand-coloured text `#C2410C` (4.8:1 on linen); gold text `#B45309` (4.7:1); muted text `#6B4A3A` (7.3:1). Dark: Chestnut text on Amber buttons (5.8:1; Cream is 3.1:1); Cream on Terracotta fills (5.0:1); terracotta-toned text `#FB923C` on Chestnut (8.2:1, Terracotta itself is 3.6:1); muted `#C9B8AE` (9.7:1).
+- **37 · Espresso preset size** (default, flagged): Espresso is a 60 ml double shot. The other 28 presets are 240–360 ml as specified; a 240 ml "espresso" would really be an Americano.
+- **38 · Mocha drinks** (default): a recipe has one concentrate, so mocha presets are espresso + 3 dashes of cocoa + 20 g whipped cream (no separate chocolate sauce).
+- **39 · Taste engine** (default): each ingredient adds a fixed amount per unit to each axis (water lowers boldness), then each axis is clamped to 0–100. Fixed signs per axis keep the spec's invariants true by construction.
+- **40 · Recipe hash** (default): cyrb53 over a canonical JSON (sorted keys, zeros dropped), 14 hex characters; identical on browser and server.

@@ -75,7 +75,7 @@ CBTL does not publish add-on prices, so these rates are documented estimates. Ea
 
 ## Worked example
 
-Cafe Latte (₱153, default: 60 ml espresso, 60 ml water, 150 ml whole milk). Swapping the whole milk for 150 ml of oat milk: 153 − 150 × 0.15 + 150 × 0.40 = 153 + 37.50 = ₱190.50, which rounds to **₱191.00**. VAT inside: vatable ₱170.54, VAT ₱20.46.
+Cafe Latte (₱153; default 60 ml espresso and 210 ml whole milk). Swapping the whole milk for 210 ml of oat milk: 153 + 210 × (0.40 − 0.15) = 153 + 52.50 = ₱205.50, which rounds half up to **₱206.00**. VAT inside: vatable sales ₱183.93, VAT ₱22.07.
 
 ## Not included
 
