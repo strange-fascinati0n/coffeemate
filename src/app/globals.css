@@ -290,3 +290,73 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Barista Table: wide layout (desktop, or a phone held sideways). */
+@custom-variant wide {
+  @media (min-width: 1024px) {
+    @slot;
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    @slot;
+  }
+}
+
+/* Barista Table motion. Reduced motion is handled globally above and in components. */
+@keyframes cm-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes cm-stream {
+  from {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+@keyframes cm-wobble {
+  0%,
+  100% {
+    transform: scaleX(1) translateY(0);
+  }
+  50% {
+    transform: scaleX(1.08) translateY(-1px);
+  }
+}
+@keyframes cm-splash {
+  from {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-14px) translateX(4px);
+    opacity: 0;
+  }
+}
+@keyframes cm-bubble {
+  from {
+    transform: translateY(-6px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}

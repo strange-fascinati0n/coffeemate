@@ -11,7 +11,7 @@ import {
   type SyrupKey,
 } from "@/features/builder/catalog";
 
-const CONCENTRATE_COLOR: Record<ConcentrateKind, string> = {
+export const CONCENTRATE_COLOR: Record<ConcentrateKind, string> = {
   espresso: "#3b1f14",
   decafEspresso: "#4a2a1c",
   brew: "#2a160d",
@@ -22,8 +22,8 @@ const CONCENTRATE_COLOR: Record<ConcentrateKind, string> = {
   matcha: "#6b8e23",
   chocolate: "#4a2512",
 };
-const WATER_COLOR = "#d6e9f2";
-const DAIRY_COLOR: Record<DairyKey, string> = {
+export const WATER_COLOR = "#d6e9f2";
+export const DAIRY_COLOR: Record<DairyKey, string> = {
   whole: "#f5ead8",
   oat: "#ead9b8",
   almond: "#efe1cc",
@@ -31,7 +31,7 @@ const DAIRY_COLOR: Record<DairyKey, string> = {
   condensed: "#f3dfa8",
   coconut: "#fbf6ec",
 };
-const SYRUP_COLOR: Record<SyrupKey, string> = {
+export const SYRUP_COLOR: Record<SyrupKey, string> = {
   vanilla: "#f2d28b",
   hazelnut: "#b97a3d",
   caramel: "#c8782a",
@@ -39,13 +39,29 @@ const SYRUP_COLOR: Record<SyrupKey, string> = {
   brownSugar: "#8b5a2b",
 };
 
+export const FOAM_COLOR = {
+  coldFoam: "#fbf7ef",
+  espressoFoam: "#c49a6c",
+  pumpkinCream: "#f0c58f",
+} as const;
+export const TOPPING_COLOR = {
+  cinnamon: "#8a4b20",
+  nutmeg: "#6b3e1f",
+  cocoaDust: "#3f2112",
+  caramelDrizzle: "#b8641c",
+  whippedCream: "#fffdf8",
+  bobaPearls: "#2b1510",
+  chocolateChips: "#3a1d10",
+  mapleDrizzle: "#9c5a12",
+} as const;
+
 function hexToRgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
 /** Weighted average of colours. */
-function mix(parts: { color: string; weight: number }[]): string {
+export function mix(parts: { color: string; weight: number }[]): string {
   const total = parts.reduce((a, p) => a + p.weight, 0);
   if (total <= 0) return "transparent";
   const rgb = [0, 0, 0];
@@ -56,15 +72,17 @@ function mix(parts: { color: string; weight: number }[]): string {
   return `rgb(${rgb.map((v) => Math.round(v)).join(" ")})`;
 }
 
-// Cup geometry (viewBox 0 0 200 240).
-const TOP_Y = 46;
-const BOTTOM_Y = 212;
-const LIQUID_H = BOTTOM_Y - TOP_Y; // 480 ml fills this
-const TOP_HALF = 70;
-const BOTTOM_HALF = 54;
-const CX = 100;
+// Cup geometry (viewBox 0 0 200 240), shared with the builder's live cup.
+export const TOP_Y = 46;
+export const BOTTOM_Y = 212;
+export const LIQUID_H = BOTTOM_Y - TOP_Y; // 480 ml fills this
+export const TOP_HALF = 70;
+export const BOTTOM_HALF = 54;
+export const CX = 100;
+export const VIEW_W = 200;
+export const VIEW_H = 240;
 
-function cupPath(): string {
+export function cupPath(): string {
   const r = 10;
   return [
     `M ${CX - TOP_HALF} ${TOP_Y - 14}`,
@@ -77,36 +95,14 @@ function cupPath(): string {
   ].join(" ");
 }
 
-function halfWidthAt(y: number): number {
+export function halfWidthAt(y: number): number {
   const t = (y - (TOP_Y - 14)) / (BOTTOM_Y - (TOP_Y - 14));
   return TOP_HALF + (BOTTOM_HALF - TOP_HALF) * t;
 }
 
-type Props = {
-  recipe: Recipe | null;
-  size?: number;
-  goldRim?: boolean;
-  /** Re-plays the pour/drop animation when amounts change (CSS only). */
-  animate?: boolean;
-  title?: string;
-  className?: string;
-  idPrefix?: string;
-};
-
-export function CupIllustration({
-  recipe,
-  size = 220,
-  goldRim = false,
-  animate = true,
-  title = "Your drink",
-  className,
-  idPrefix = "cup",
-}: Props) {
+/** Where each layer sits for a recipe (also used to place the live cup's effects). */
+export function cupLayout(recipe: Recipe | null) {
   const preset = recipe ? getPreset(recipe.baseId) : undefined;
-  const iced = preset?.iced ?? false;
-  const clipId = `${idPrefix}-clip`;
-  const glassId = `${idPrefix}-glass`;
-
   const ml = (n: number) => (n / CUP_CAPACITY_ML) * LIQUID_H;
   const baseMl = recipe ? recipe.waterMl + recipe.concentrateMl : 0;
   const dairyMl = recipe ? DAIRY_KEYS.reduce((a, k) => a + recipe.dairy[k], 0) : 0;
@@ -136,9 +132,9 @@ export function CupIllustration({
   const foamG = foams ? foams.coldFoam + foams.espressoFoam + foams.pumpkinCream : 0;
   const foamColor = foams
     ? mix([
-        { color: "#fbf7ef", weight: foams.coldFoam },
-        { color: "#c49a6c", weight: foams.espressoFoam },
-        { color: "#f0c58f", weight: foams.pumpkinCream },
+        { color: FOAM_COLOR.coldFoam, weight: foams.coldFoam },
+        { color: FOAM_COLOR.espressoFoam, weight: foams.espressoFoam },
+        { color: FOAM_COLOR.pumpkinCream, weight: foams.pumpkinCream },
       ])
     : "transparent";
   const foamH = foamG > 0 ? 6 + (foamG / 120) * 22 : 0;
@@ -146,6 +142,73 @@ export function CupIllustration({
   const t = recipe?.toppings;
   const surface = foamG > 0 ? foamTop : liquidTop;
   const hw = halfWidthAt(Math.max(surface, TOP_Y - 14)) - 6;
+  return {
+    ml,
+    baseMl,
+    dairyMl,
+    syrupMl,
+    baseColor,
+    dairyColor,
+    syrupColor,
+    baseTop,
+    dairyTop,
+    syrupTop,
+    liquidTop,
+    foams,
+    foamG,
+    foamColor,
+    foamH,
+    foamTop,
+    t,
+    surface,
+    hw,
+  };
+}
+
+type Props = {
+  recipe: Recipe | null;
+  size?: number;
+  goldRim?: boolean;
+  /** Re-plays the pour/drop animation when amounts change (CSS only). */
+  animate?: boolean;
+  title?: string;
+  className?: string;
+  idPrefix?: string;
+};
+
+export function CupIllustration({
+  recipe,
+  size = 220,
+  goldRim = false,
+  animate = true,
+  title = "Your drink",
+  className,
+  idPrefix = "cup",
+}: Props) {
+  const preset = recipe ? getPreset(recipe.baseId) : undefined;
+  const iced = preset?.iced ?? false;
+  const clipId = `${idPrefix}-clip`;
+  const glassId = `${idPrefix}-glass`;
+
+  const {
+    baseMl,
+    dairyMl,
+    syrupMl,
+    baseColor,
+    dairyColor,
+    syrupColor,
+    baseTop,
+    dairyTop,
+    syrupTop,
+    liquidTop,
+    foamG,
+    foamColor,
+    foamH,
+    foamTop,
+    t,
+    surface,
+    hw,
+  } = cupLayout(recipe);
 
   const anim = (name = "cm-pour"): { style?: CSSProperties } =>
     animate
@@ -167,9 +230,9 @@ export function CupIllustration({
         sprinkles.push({ x: CX - hw + u * hw * 2, y: surface - 2 + v * 5, color });
       }
     };
-    add(t.cinnamon, "#8a4b20", 1);
-    add(t.nutmeg, "#6b3e1f", 2);
-    add(t.cocoaDust, "#3f2112", 3);
+    add(t.cinnamon, TOPPING_COLOR.cinnamon, 1);
+    add(t.nutmeg, TOPPING_COLOR.nutmeg, 2);
+    add(t.cocoaDust, TOPPING_COLOR.cocoaDust, 3);
   }
 
   const whippedH = t && t.whippedCream > 0 ? 10 + (t.whippedCream / 60) * 26 : 0;
@@ -258,7 +321,7 @@ export function CupIllustration({
                 cx={CX - 44 + ((i * 17) % 88)}
                 cy={BOTTOM_Y - 8 - Math.floor(i / 6) * 11}
                 r="5.5"
-                fill="#2b1510"
+                fill={TOPPING_COLOR.bobaPearls}
               />
             ))
           : null}
@@ -304,7 +367,7 @@ export function CupIllustration({
           key={`w${t!.whippedCream}`}
           {...anim("cm-drop")}
           d={`M ${CX - hw} ${surface} C ${CX - hw} ${surface - whippedH}, ${CX - 10} ${surface - whippedH * 1.5}, ${CX} ${surface - whippedH * 1.3} C ${CX + 10} ${surface - whippedH * 1.5}, ${CX + hw} ${surface - whippedH}, ${CX + hw} ${surface} Z`}
-          fill="#fffdf8"
+          fill={TOPPING_COLOR.whippedCream}
           stroke="#efe6d8"
           strokeWidth="1"
         />
@@ -316,7 +379,11 @@ export function CupIllustration({
           {...anim("cm-drop")}
           d={`M ${CX - hw + 6} ${surface - whippedH * 0.6} l 14 -6 l 14 8 l 14 -8 l 14 8 l 14 -8 l 14 8 l 14 -6`}
           fill="none"
-          stroke={t.caramelDrizzle >= t.mapleDrizzle ? "#b8641c" : "#9c5a12"}
+          stroke={
+            t.caramelDrizzle >= t.mapleDrizzle
+              ? TOPPING_COLOR.caramelDrizzle
+              : TOPPING_COLOR.mapleDrizzle
+          }
           strokeWidth={2 + Math.max(t.caramelDrizzle, t.mapleDrizzle) / 10}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -332,7 +399,7 @@ export function CupIllustration({
               width="5"
               height="5"
               rx="1"
-              fill="#3a1d10"
+              fill={TOPPING_COLOR.chocolateChips}
               transform={`rotate(${i * 30} ${CX - 33 + ((i * 23) % 72)} ${surface - whippedH * 0.8})`}
             />
           ))
