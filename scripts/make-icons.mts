@@ -4,9 +4,10 @@ import { createRequire } from "node:module";
 
 // sharp ships with Next.js; resolve it through next so no extra dependency is added.
 const require = createRequire(import.meta.url);
+type Sharp = (input: Buffer) => { resize(size: number): { png(): { toFile(path: string): Promise<unknown> } } };
 const sharp = require(
   require.resolve("sharp", { paths: [require.resolve("next")] }),
-) as typeof import("sharp");
+) as Sharp;
 
 function iconSvg(padding: number): string {
   // padding: share of the canvas kept free around the cup (maskable icons need ~10%).
