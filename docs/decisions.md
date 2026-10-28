@@ -15,7 +15,7 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **11 · Beans** (default): 1 Bean per ₱10 paid; 1 Bean = ₱0.50; at most 50% of the amount due, in 10-Bean steps. Beans are tender, not a price cut.
 - **12 · Delivery fee** (default): flat ₱59.00 incl. VAT.
 - **13 · Mad Chemist badge** (default, flagged): one drink with all 5 syrups at ≥ 5 ml each. The spec's "5+ syrup combos" is ambiguous.
-- **14 · Drag-and-drop** (default): not used; tap-to-layer tiles with steppers.
+- **14 · Drag-and-drop** (default, superseded by 48): not used; tap-to-layer tiles with steppers.
 - **15 · Payments** (owner): all simulated. GCash/Maya as text only, OTP shown on screen, CoffeeCoins mock wallet, labelled "Demo".
 - **16 · Cancellation / refunds** (default): not in the MVP.
 - **17 · Data privacy** (default, flagged for owner review): minimum data; a consent checkbox at sign-up (Philippine Data Privacy Act wording); only the last 4 digits of the demo phone are stored; no personal data in logs.
@@ -49,3 +49,4 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **45 · Price-change guard** (default): checkout sends the amount it showed; the server recomputes everything and refuses the order if its amount due differs ("Your total changed…").
 - **46 · Ledger → orders foreign key** (default): added in hand-written migration 0006, not in the Drizzle schema, so drizzle-kit never re-adds it.
 - **47 · Phone-width checks** (default): when the browser window can't be resized, screens are checked in a 390 px same-origin frame; framing is allowed only by the dev server.
+- **48 · Barista Table** (owner prompt): the builder is a Station (drag and hold-to-pour on Pointer Events, not HTML5 drag-and-drop, so touch works) plus a slider Lab; both write one recipe. The base must be poured first. The pantry has Arabica and Decaf beans only; Dark Roast is deferred (it would be a new ingredient). The taste axis "boldness" is labelled "Bitterness" on the builder.

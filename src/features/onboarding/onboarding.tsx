@@ -12,7 +12,7 @@ const SLIDES = [
   {
     icon: Coffee,
     title: "Build it like a barista",
-    body: "Five steps, in real barista order: pick a base, pull your shots, pour the milk, add syrups, then layer foam and toppings.",
+    body: "Pick a drink, load the hopper, hold to brew, then drag milk, syrups and toppings into the cup.",
   },
   {
     icon: Radar,

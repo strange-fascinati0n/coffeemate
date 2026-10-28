@@ -17,7 +17,7 @@ Judging: (1) how much and how fast the fundamentals were learned (this file), (2
 
 ### Jobs it does
 
-1. Build a drink step by step in a strict, realistic barista sequence, with live price, nutrition and taste feedback.
+1. Build a drink on a playable barista table (drag, hold to pour, live cup) in a realistic sequence, with a precise Lab view and live price, nutrition and taste feedback.
 2. Check out for pick-up or delivery with simulated Philippine e-wallet payment.
 3. Level up, earn Coffee Beans and unlock badges.
 4. Save and re-order custom drinks, and share a picture of the finished drink.
@@ -76,6 +76,7 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
   - [x] Look check (390 px and desktop, light and dark, customer and admin), docs, ship
   - Owner to-dos: click through production (checklist in the final report); export AI logs to docs/ai-logs/.
 - [x] Phase 7 · Wrap-up docs (2026-10-28): runbook in ops.md, full README, documentation report, AI usage
+- [x] Barista Table (2026-10-28): `/build` is a playable Station (pantry → hopper, hold to brew, drag-pour) plus a Barista Lab of sliders on one recipe; undo 20 deep. No migration. Owner to-do: real-phone touch check.
 
 ## Reference tables
 

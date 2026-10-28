@@ -24,18 +24,18 @@ It is a solo entry to the **NYHA Junior Dev hackathon** (one week, any AI tool).
 
 ### The Barista Builder (`/build`)
 
-Five strict steps, in the order a barista works, then a Review screen:
+A playable **Barista Table** (Station tab) with a **Barista Lab** (precise sliders) on the same recipe, then a Review screen. On the Station you pick a drink from the menu board, drag beans or tea from the pantry onto the hopper, tap or hold the machine buttons to brew, then drag milk, syrups, foams and toppings over the cup (hold over it to keep pouring). Undo goes back 20 gestures. A stage rail shows Drink → Extraction → Milk → Flavour → Toppings.
 
-1. **Base**: 29 presets in five tabs (Coffee, Decaf, Tea, Non-Caffeinated, Cold Drinks), each with a realistic default recipe.
-2. **Extraction**: water and the concentrate (espresso shown as shots: "1 shot = 30 ml").
-3. **Dairy**: whole, oat, almond (unsweetened), soy, condensed and coconut milk.
+1. **Drink**: 29 presets in five tabs (Coffee, Decaf, Tea, Non-Caffeinated, Cold Drinks); `?base=` starts with the classic recipe, otherwise the cup starts empty ("Use classic recipe" fills it).
+2. **Extraction**: hot water and the concentrate, after the right ingredient is in the hopper (espresso shown as shots: "1 shot = 30 ml").
+3. **Milk**: whole, oat, almond (unsweetened), soy, condensed and coconut milk.
 4. **Flavour**: vanilla, hazelnut, caramel, brown sugar and seasonal Pumpkin Spice syrups.
-5. **Foam & Toppings**: tap-to-layer tiles with +/− steppers (cold foam, espresso foam, cinnamon, cocoa, drizzles, whipped cream, boba, chocolate chips…).
+5. **Foam & Toppings**: shakers, cans and jars (cold foam, espresso foam, cinnamon, cocoa, drizzles, whipped cream, boba, chocolate chips…).
 
 Rules the builder (and the server) enforce:
 
-- Steps 2–5 start locked ("Finish step N first"). Step 1 needs a base; Step 2 needs **at least 60 ml of water + concentrate**, and 30 ml of concentrate for espresso and matcha. Before that, nothing else can be added: "Pour your base first."
-- Steps 3–5 accept zero ("No dairy, that's fine.").
+- The base comes first: **at least 60 ml of water + concentrate**, and 30 ml of concentrate for espresso and matcha. Before that, add-ons are refused with a speech bubble ("Brew your base first!", "Almost there…"); the Lab greys them out ("Pour your base first."). Serve stays disabled until then.
+- Milk, syrups, foam and toppings are optional.
 - The cup holds **480 ml** of liquid (foams and toppings don't count). At 480 ml the bar turns terracotta: "Cup is full".
 - Increments and limits per ingredient (for example syrups in 5 ml steps, at most 30 ml each and 60 ml together).
 - Changing the base after edits asks first: "Changing the base resets your recipe. Continue?"
