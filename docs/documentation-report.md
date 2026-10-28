@@ -4,7 +4,7 @@ A guide for anyone joining the project: what it is, how it is built, how we work
 
 ## 1. Overview
 
-CoffeeMate is a coffee-ordering webapp for the NYHA Junior Dev hackathon. Customers build a drink in five barista steps with live price, nutrition and taste feedback, check out for pick-up or delivery with simulated Philippine e-wallets, and earn EXP, Coffee Beans and badges. Admins run an orders queue and a business dashboard. Production: https://coffeemate-orcin.vercel.app.
+CoffeeMate is a coffee-ordering webapp for the NYHA Junior Dev hackathon. Customers build a drink on a playable Barista Table (a coffee machine with a bean hopper and push buttons, drag-and-pour from a ring of ingredients around a live cup) or in a precise slider Lab, with live price, nutrition and taste feedback, check out for pick-up or delivery with simulated Philippine e-wallets, and earn EXP, Coffee Beans and badges. Admins run an orders queue and a business dashboard. Production: https://coffeemate-orcin.vercel.app.
 
 The full product brief, roadmap and the reference tables that drive the code (prices, add-on rates, slider rules, levels, badges, checkout rules) are in [plan.md](plan.md). The README gives a feature tour for users.
 
@@ -28,6 +28,8 @@ The full product brief, roadmap and the reference tables that drive the code (pr
 - `components/`: the screens' building blocks.
 
 The **engines** (`features/builder/pricing.ts`, `nutrition.ts`, `taste.ts`, `recipe.ts`, `lib/vat.ts`) are pure functions used in the browser for live feedback **and** on the server, which recomputes every price, macro and taste value from the stored recipe. The client never sends a price.
+
+**The builder.** `features/builder/station.ts` holds the Barista Table rules as pure functions: `canAdd()` decides whether an add is allowed and what the speech bubble says, `nextAmount()` the next amount, `hopperCheck()` the pantry, and `machineStatus()` the machine display. Station, Lab and Review share one recipe store with gesture-grouped undo (`useRecipeHistory`), so no amount lives in two places. Drag and hold-to-pour use Pointer Events (not HTML5 drag-and-drop) so touch works; pour steps come from elapsed time.
 
 **Data.** Money is integer centavos (VAT-inclusive), times are UTC in the database and Asia/Manila on screen, keys are UUIDs, human order codes (`CM-0001`) come from a Postgres sequence and are locked by a trigger, and nothing is hard-deleted (archive columns). Every order stores one row per non-zero ingredient so the dashboard can aggregate with plain SQL. See the data model table in the README.
 
@@ -54,10 +56,10 @@ Two safety nets protect real data:
 
 ## 5. Testing strategy
 
-Unit tests only, for pure functions where a mistake is costly (about 195 tests across 18 files):
+Unit tests only, for pure functions where a mistake is costly (about 215 tests across 19 files):
 
 - **Money:** preset defaults price at their list price; delta pricing both ways; the 60% floor; half-up peso rounding; premium fees; the milk-swap example; VAT examples; checkout totals with level perk, delivery fee, the Beans cap and 10-Bean steps.
-- **Rules:** recipe validation (capacity, increments, maximums, the "Pour your base first." sequence rule, level locks), builder step locking, recipe hash stability, badges, levels and EXP.
+- **Rules:** recipe validation (capacity, increments, maximums, the "Pour your base first." sequence rule, level locks), Barista Table rules (every refusal message, pour bounds, hopper checks, the machine display), recipe hash stability, badges, levels and EXP.
 - **Time:** pick-up ETA rounding and slots across Manila midnight; dashboard day and hour buckets; date formats.
 - **Codes and wording:** `CM-0001` codes, pick-up codes, status flow per fulfilment and the exact customer and admin wording.
 - **Access and safety:** the role × action permission table, the `ADMIN_EMAILS` rule, self-demotion and last-admin rules, the env schema, the dev-database guard.
@@ -84,6 +86,7 @@ Every decision, its value and who made it (owner or default) is in [decisions.md
 | Prices and add-on rates are partly estimates                                                            | Sources per price in pricing.md                                                         |
 | No backups beyond Neon's restore window                                                                 | Nightly `pg_dump` plan in ops.md                                                        |
 | Tray stored per browser                                                                                 | Acceptable for the demo; server-side carts later                                        |
+| Touch gestures were tested with simulated pointer events, not a real phone                              | The owner checks on a phone (drag from the ring, hold to brew, long-press menu)         |
 | Test data on production until launch                                                                    | Wiped at launch (ops.md "At launch")                                                    |
 
 ## 8. Future work

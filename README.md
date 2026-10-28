@@ -24,7 +24,7 @@ It is a solo entry to the **NYHA Junior Dev hackathon** (one week, any AI tool).
 
 ### The Barista Builder (`/build`)
 
-A playable **Barista Table** (Station tab) with a **Barista Lab** (precise sliders) on the same recipe, then a Review screen. On the Station you pick a drink from the menu board, drag beans or tea from the pantry onto the hopper, tap or hold the machine buttons to brew, then drag milk, syrups, foams and toppings from the ring around the cup into it (hold over it to keep pouring); the four corners switch the category. Each item shows its category mark and an ingredient badge. Undo goes back 20 gestures. A stage rail shows Drink → Extraction → Milk → Flavour → Toppings.
+A playable **Barista Table** (Station tab) with a **Barista Lab** (precise sliders) on the same recipe, then a Review screen. On the Station you pick a drink from the menu board, drag beans or tea from the pantry into the coffee machine's glass hopper, then tap or hold its round Hot water and Brew buttons (the machine's display says what it needs: "Load the hopper", "Ready · Espresso", "Pouring espresso…", "Base done ✓"), then drag milk, syrups, foams and toppings from the ring around the cup into it (hold over it to keep pouring); the four corners switch the category. Each item shows its category mark and an ingredient badge. Undo goes back 20 gestures. A stage rail shows Drink → Extraction → Milk → Flavour → Toppings.
 
 1. **Drink**: 29 presets in five tabs (Coffee, Decaf, Tea, Non-Caffeinated, Cold Drinks); `?base=` starts with the classic recipe, otherwise the cup starts empty ("Use classic recipe" fills it).
 2. **Extraction**: hot water and the concentrate, after the right ingredient is in the hopper (espresso shown as shots: "1 shot = 30 ml").
@@ -245,7 +245,7 @@ The seed creates an admin and two customers (passwords are written to `.env.loca
 
 ## Testing
 
-Unit tests only (Vitest, about 195 tests): pricing and the 60% floor, VAT examples, nutrition sums and the keto case, taste-radar invariants, recipe validation and the sequence rule, step locking, recipe hash stability, levels, EXP, Beans caps, badges, checkout totals, pick-up times across Manila midnight, PH phone and OTP rules, order codes and status wording, saved-location rules, admin date bucketing, permissions, env validation and the dev-database guard. Tests never touch a browser, database or network.
+Unit tests only (Vitest, about 215 tests): pricing and the 60% floor, VAT examples, nutrition sums and the keto case, taste-radar invariants, recipe validation and the sequence rule, Barista Table rules (what each add says, pour amounts, hopper checks, the machine display), recipe hash stability, levels, EXP, Beans caps, badges, checkout totals, pick-up times across Manila midnight, PH phone and OTP rules, order codes and status wording, saved-location rules, admin date bucketing, permissions, env validation and the dev-database guard. Tests never touch a browser, database or network.
 
 ## CI and deploy
 
