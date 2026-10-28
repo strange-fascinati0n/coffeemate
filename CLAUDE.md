@@ -64,7 +64,7 @@ Docs (read only what the task needs, Grep first): `docs/plan.md` (brief, roadmap
 
 ## Ship (until launch: straight to production)
 
-I test on production (https://coffeemate.vercel.app) until launch; test data there is wiped before launch. Shipping is the last step of the work; the `git push` permission prompt is my OK.
+I test on production (https://coffeemate-orcin.vercel.app) until launch; test data there is wiped before launch. Shipping is the last step of the work; the `git push` permission prompt is my OK.
 
 Production path (default):
 

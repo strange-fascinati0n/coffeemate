@@ -20,7 +20,7 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **16 · Cancellation / refunds** (default): not in the MVP.
 - **17 · Data privacy** (default, flagged for owner review): minimum data; a consent checkbox at sign-up (Philippine Data Privacy Act wording); only the last 4 digits of the demo phone are stored; no personal data in logs.
 - **18 · Backups** (default): later.
-- **19 · Domain** (default): `coffeemate.vercel.app`, or the one Vercel assigns.
+- **19 · Domain** (default): `coffeemate.vercel.app` was already taken by another Vercel project, so production is `https://coffeemate-orcin.vercel.app` (assigned by Vercel).
 - **20 · Theme** (owner): autumn palette, light and dark, follows the system, with a toggle.
 - **21 · Region** (default): Singapore (Vercel `sin1`, Neon AWS Singapore), the closest to Manila.
 - **22 · Formats** (default): integer centavos shown as "₱31,387.00"; stored in UTC, shown in Asia/Manila as "Sep 17, 2026".
