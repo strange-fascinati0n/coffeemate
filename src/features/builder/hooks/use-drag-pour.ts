@@ -36,6 +36,7 @@ type Gesture = {
   spec: DragSpec;
   el: HTMLElement;
   pointerId: number;
+  touch: boolean;
   startX: number;
   startY: number;
   x: number;
@@ -77,6 +78,8 @@ function createDragEngine(setGhost: (g: Ghost | null) => void) {
   function end(drop: boolean) {
     const s = g;
     if (!s) return;
+    // A quick flick can release before any frame saw the target: check once more.
+    if (drop) evaluate(s);
     g = null;
     window.clearTimeout(s.timer);
     cancelAnimationFrame(s.raf);
@@ -102,9 +105,8 @@ function createDragEngine(setGhost: (g: Ghost | null) => void) {
     clearTimer = window.setTimeout(() => setGhost(null), 260);
   }
 
-  function frame() {
-    const s = g;
-    if (!s) return;
+  /** Zone test and pour steps for the current pointer position. */
+  function evaluate(s: Gesture) {
     if (s.phase !== "armed") {
       const zones = getZones();
       const cb = get();
@@ -134,6 +136,12 @@ function createDragEngine(setGhost: (g: Ghost | null) => void) {
       }
       show(s);
     }
+  }
+
+  function frame() {
+    const s = g;
+    if (!s) return;
+    evaluate(s);
     s.raf = requestAnimationFrame(frame);
   }
 
@@ -158,8 +166,9 @@ function createDragEngine(setGhost: (g: Ghost | null) => void) {
     if (s.phase === "armed") {
       const dx = Math.abs(e.clientX - s.startX);
       const dy = Math.abs(e.clientY - s.startY);
-      if (dy > PULL_PX && dy > dx) pickUp();
-      else if (dx > PULL_PX && dx >= dy) end(false); // horizontal: let the row scroll
+      if (!s.touch && Math.max(dx, dy) > PULL_PX) pickUp();
+      else if (dy > PULL_PX && dy > dx) pickUp();
+      else if (dx > PULL_PX && dx >= dy) end(false); // touch, horizontal: let the row scroll
     }
   }
   const onUp = (e: globalThis.PointerEvent) => {
@@ -211,6 +220,7 @@ function createDragEngine(setGhost: (g: Ghost | null) => void) {
             spec,
             el: e.currentTarget,
             pointerId: e.pointerId,
+            touch: e.pointerType === "touch",
             startX: e.clientX,
             startY: e.clientY,
             x: e.clientX,

@@ -106,124 +106,141 @@ export function Station(props: Props) {
   const loadedItem = actions.loaded && preset ? ingredientForConcentrate(preset.concentrate) : null;
 
   return (
-    <div className="flex flex-col gap-2">
-      {/* Canvas */}
-      <section
-        aria-label="Barista table"
-        className="glass relative overflow-hidden rounded-3xl border p-3 wide:min-h-[26rem]"
-      >
-        <SpeechBubble text={actions.bubble} />
-        {!chosen || props.menuOpen ? (
-          <MenuBoard
-            category={props.category}
-            setCategory={props.setCategory}
-            selected={recipe?.baseId ?? null}
-            onChoose={props.onChooseBase}
-          />
-        ) : (
-          <>
-            <div className="mb-2 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => props.setMenuOpen(true)}
-                className="flex min-h-11 min-w-0 items-center gap-1 rounded-full bg-muted px-3 text-sm font-semibold"
-                aria-label={`${preset!.name}. Change drink`}
-              >
-                <span className="truncate">{preset!.name}</span>
-                <ChevronDown className="size-4 shrink-0" aria-hidden />
-              </button>
-              {props.showClassic ? (
+    <div
+      className={cn(
+        "flex flex-col gap-2",
+        chosen &&
+          !props.menuOpen &&
+          "desk:grid desk:grid-cols-[minmax(0,1fr)_17rem] desk:items-start desk:gap-3",
+      )}
+    >
+      <div className="flex min-w-0 flex-col gap-2">
+        {/* Canvas */}
+        <section
+          aria-label="Barista table"
+          className="glass relative overflow-hidden rounded-3xl border p-3"
+        >
+          <SpeechBubble text={actions.bubble} />
+          {!chosen || props.menuOpen ? (
+            <MenuBoard
+              category={props.category}
+              setCategory={props.setCategory}
+              selected={recipe?.baseId ?? null}
+              onChoose={props.onChooseBase}
+            />
+          ) : (
+            <>
+              <div className="mb-2 flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={props.onClassic}
-                  className="flex min-h-11 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-medium"
+                  onClick={() => props.setMenuOpen(true)}
+                  className="flex min-h-11 min-w-0 items-center gap-1 rounded-full bg-muted px-3 text-sm font-semibold"
+                  aria-label={`${preset!.name}. Change drink`}
                 >
-                  <Sparkles className="size-3.5" aria-hidden />
-                  Use classic recipe
+                  <span className="line-clamp-2 text-left leading-tight">{preset!.name}</span>
+                  <ChevronDown className="size-4 shrink-0" aria-hidden />
                 </button>
-              ) : null}
-              <div className="ml-auto wide:hidden">{props.hudPill}</div>
-            </div>
-            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 wide:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_minmax(0,17rem)] wide:items-start">
-              <Machine
-                preset={preset}
-                loadedItem={loadedItem}
-                hopperRef={hopperRef}
-                hopperHot={ghost?.phase === "over-hopper"}
-                water={water.props}
-                concentrate={concentrate.props}
-                waterPouring={water.pouring}
-                concentratePouring={concentrate.pouring}
-                concentrateReady={actions.loaded}
-                disabled={!chosen}
-                pulseKey={props.machinePulse}
-              />
-              <div className="flex min-w-0 flex-col items-center">
-                <div className="h-3 w-10 rounded-b-md bg-foreground/60" aria-hidden title="Spout" />
-                <StationCup
-                  ref={cupRef}
-                  recipe={recipe}
-                  pouringColor={pouringColor}
-                  shakeKey={actions.shakeKey}
-                  reducedMotion={reducedMotion}
-                  title={props.name}
-                  className="w-full max-w-[11rem] wide:max-w-[15rem]"
-                />
-                <div className="mt-1 w-full max-w-[12rem]">
-                  <div className="mb-0.5 flex justify-between text-[11px]">
-                    <span
-                      className={cn(
-                        "font-medium",
-                        full ? "text-terracotta-ink" : "text-muted-foreground",
-                      )}
-                    >
-                      {full ? "Cup is full" : "Cup"}
-                    </span>
-                    <span className="text-muted-foreground tabular-nums">
-                      {liquid} / {CUP_CAPACITY_ML} ml
-                    </span>
-                  </div>
-                  <div
-                    className="h-2 overflow-hidden rounded-full bg-muted"
-                    role="meter"
-                    aria-label="Cup capacity"
-                    aria-valuemin={0}
-                    aria-valuemax={CUP_CAPACITY_ML}
-                    aria-valuenow={liquid}
+                {props.showClassic ? (
+                  <button
+                    type="button"
+                    onClick={props.onClassic}
+                    className="flex min-h-11 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-medium"
                   >
+                    <Sparkles className="size-3.5" aria-hidden />
+                    Use classic recipe
+                  </button>
+                ) : null}
+                <div className="ml-auto desk:hidden">{props.hudPill}</div>
+              </div>
+              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 wide:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] wide:items-start">
+                <Machine
+                  preset={preset}
+                  loadedItem={loadedItem}
+                  hopperRef={hopperRef}
+                  hopperHot={ghost?.phase === "over-hopper"}
+                  water={water.props}
+                  concentrate={concentrate.props}
+                  waterPouring={water.pouring}
+                  concentratePouring={concentrate.pouring}
+                  concentrateReady={actions.loaded}
+                  disabled={!chosen}
+                  pulseKey={props.machinePulse}
+                />
+                <div className="flex min-w-0 flex-col items-center">
+                  <div
+                    className="h-3 w-10 rounded-b-md bg-foreground/60"
+                    aria-hidden
+                    title="Spout"
+                  />
+                  <StationCup
+                    ref={cupRef}
+                    recipe={recipe}
+                    pouringColor={pouringColor}
+                    shakeKey={actions.shakeKey}
+                    reducedMotion={reducedMotion}
+                    title={props.name}
+                    className="w-full max-w-[11rem] wide:max-w-[10rem]"
+                  />
+                  <div className="mt-1 w-full max-w-[12rem]">
+                    <div className="mb-0.5 flex justify-between text-[11px]">
+                      <span
+                        className={cn(
+                          "font-medium",
+                          full ? "text-terracotta-ink" : "text-muted-foreground",
+                        )}
+                      >
+                        {full ? "Cup is full" : "Cup"}
+                      </span>
+                      <span className="text-muted-foreground tabular-nums">
+                        {liquid} / {CUP_CAPACITY_ML} ml
+                      </span>
+                    </div>
                     <div
-                      className={cn(
-                        "h-full rounded-full transition-[width] duration-300",
-                        full ? "bg-terracotta" : "bg-brand",
-                      )}
-                      style={{ width: `${Math.min(100, (liquid / CUP_CAPACITY_ML) * 100)}%` }}
-                    />
+                      className="h-2 overflow-hidden rounded-full bg-muted"
+                      role="meter"
+                      aria-label="Cup capacity"
+                      aria-valuemin={0}
+                      aria-valuemax={CUP_CAPACITY_ML}
+                      aria-valuenow={liquid}
+                    >
+                      <div
+                        className={cn(
+                          "h-full rounded-full transition-[width] duration-300",
+                          full ? "bg-terracotta" : "bg-brand",
+                        )}
+                        style={{ width: `${Math.min(100, (liquid / CUP_CAPACITY_ML) * 100)}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-              <div className="hidden min-w-0 wide:block">{props.hudCards}</div>
-            </div>
-          </>
-        )}
-      </section>
+            </>
+          )}
+        </section>
 
-      <Pantry
-        items={pantry}
-        disabled={!chosen}
-        loadedKind={actions.loaded ? (preset?.concentrate ?? null) : null}
-        bind={(p) => drag.bind({ id: `pantry:${p.kind}`, kind: "pantry", intervalMs: 0 }, !chosen)}
-      />
-      <Shelf
-        tab={props.shelfTab}
-        setTab={props.setShelfTab}
-        recipe={recipe}
-        level={level}
-        disabled={!chosen}
-        activeId={ghost && !ghost.returning ? ghost.id : null}
-        bind={(item) =>
-          drag.bind({ id: itemId(item), kind: "shelf", intervalMs: pourInterval(item) }, !chosen)
-        }
-      />
+        <Pantry
+          items={pantry}
+          disabled={!chosen}
+          loadedKind={actions.loaded ? (preset?.concentrate ?? null) : null}
+          bind={(p) =>
+            drag.bind({ id: `pantry:${p.kind}`, kind: "pantry", intervalMs: 0 }, !chosen)
+          }
+        />
+        <Shelf
+          tab={props.shelfTab}
+          setTab={props.setShelfTab}
+          recipe={recipe}
+          level={level}
+          disabled={!chosen}
+          activeId={ghost && !ghost.returning ? ghost.id : null}
+          bind={(item) =>
+            drag.bind({ id: itemId(item), kind: "shelf", intervalMs: pourInterval(item) }, !chosen)
+          }
+        />
+      </div>
+      {chosen && !props.menuOpen ? (
+        <aside className="hidden min-w-0 desk:block">{props.hudCards}</aside>
+      ) : null}
 
       <DragGhost
         ghost={ghost}

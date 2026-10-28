@@ -75,11 +75,11 @@ export function HudPill({
     <button
       type="button"
       onClick={onOpen}
-      className="flex min-h-11 items-center gap-1.5 rounded-full border bg-card-solid/80 px-3 text-xs shadow-sm"
+      className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border bg-card-solid/80 px-3 text-xs whitespace-nowrap shadow-sm"
       aria-label="Show price, nutrition and taste"
     >
       <span className="text-muted-foreground tabular-nums">
-        {macros ? `${macros.kcal} kcal · ${macros.caffeineMg} mg` : "0 kcal"}
+        {macros ? `${macros.kcal} kcal` : "0 kcal"}
       </span>
       <span className="font-semibold tabular-nums">{formatMoney(price ?? 0)}</span>
       <ChevronUp className="size-3.5" aria-hidden />

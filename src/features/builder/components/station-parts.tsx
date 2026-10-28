@@ -98,7 +98,7 @@ export function Machine({
         )}
         <span className="min-w-0 text-xs leading-tight">
           <span className="block font-medium">Hopper</span>
-          <span className="block truncate text-muted-foreground">
+          <span className="line-clamp-2 block text-muted-foreground">
             {loadedItem ? (
               <>
                 <Check className="mr-0.5 inline size-3" aria-hidden />
@@ -137,7 +137,7 @@ export function Machine({
         {...concentrate}
       >
         <Droplets className="size-4" aria-hidden />
-        <span className="truncate">{label}</span>
+        <span className="line-clamp-2 text-left leading-tight">{label}</span>
       </button>
       <p className="text-[10px] leading-tight text-muted-foreground">
         Tap for one step, hold to pour.
@@ -319,7 +319,7 @@ export function StageRail({
             aria-disabled={s.status === "locked"}
             onClick={() => onStage(s.id, s.status === "locked")}
             className={cn(
-              "flex min-h-9 w-full min-w-0 items-center justify-center gap-1 rounded-full px-1.5 text-[11px] font-medium",
+              "flex min-h-11 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[10px] leading-none font-medium sm:min-h-9 sm:flex-row sm:gap-1 sm:rounded-full sm:text-[11px]",
               s.status === "done" && "bg-primary/15 text-brand-ink",
               s.status === "ready" && "bg-muted text-foreground",
               s.status === "locked" && "text-muted-foreground opacity-60",
@@ -339,7 +339,7 @@ export function StageRail({
                 s.n
               )}
             </span>
-            <span className="truncate">{s.label}</span>
+            <span className="max-w-full truncate">{s.label}</span>
             <span className="sr-only">
               {s.status === "done" ? ", done" : s.status === "locked" ? ", locked" : ", ready"}
             </span>

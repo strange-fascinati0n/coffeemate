@@ -116,7 +116,7 @@ export function Lab({
 
   return (
     <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
-      <div className="lg:col-span-2 wide:hidden">{hud}</div>
+      <div className="lg:col-span-2 desk:hidden">{hud}</div>
       {group(
         "Extraction",
         <>

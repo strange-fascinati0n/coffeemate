@@ -302,7 +302,7 @@ export function Builder({
 
       {/* Undo · Empty cup · Serve */}
       {!reviewing ? (
-        <div className="glass sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-2 flex gap-2 border-t px-4 py-2 md:bottom-2 md:mx-0 md:rounded-2xl md:border">
+        <div className="glass sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-2 flex gap-2 border-t px-4 py-2 md:static md:mx-0 md:rounded-2xl md:border">
           <Button
             variant="outline"
             className="h-11 flex-1"

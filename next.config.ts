@@ -20,7 +20,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  logging: { browserToTerminal: false },
+  logging: false,
   reactStrictMode: true,
   turbopack: {
     rules: {

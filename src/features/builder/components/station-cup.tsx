@@ -41,13 +41,6 @@ function lerpRecipe(from: Recipe, to: Recipe, k: number): Recipe {
   };
 }
 
-function settled(a: Recipe, b: Recipe): boolean {
-  return (
-    JSON.stringify(lerpRecipe(a, b, 1)) === JSON.stringify(b) &&
-    Math.abs(a.waterMl - b.waterMl) < 0.2
-  );
-}
-
 /**
  * Display-only easing: the drawn heights glide toward `recipe` and always land on it.
  * Nothing here is an amount the user can read or that is saved.
@@ -78,7 +71,7 @@ function useEasedRecipe(recipe: Recipe | null, reducedMotion: boolean): Recipe |
       const next = k >= 1 ? recipe : lerpRecipe(from.current!, recipe, eased);
       shownRef.current = next;
       setShown(next);
-      if (k < 1 && !settled(next, recipe)) raf = requestAnimationFrame(step);
+      if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);

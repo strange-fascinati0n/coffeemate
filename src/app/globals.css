@@ -360,3 +360,6 @@
     opacity: 1;
   }
 }
+
+/* Barista Table: room for the floating HUD cards (desktop only). */
+@custom-variant desk (@media (min-width: 1024px));
