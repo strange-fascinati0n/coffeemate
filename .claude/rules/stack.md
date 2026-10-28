@@ -35,3 +35,5 @@ paths:
 - The Vercel Neon integration installs agent skills into `.agents/` and `.claude/skills/`; they were removed (no skills at init).
 - `pg` warns that `sslmode=require` is treated as `verify-full`; harmless with Neon's valid certificates.
 - Avoid big multi-line heredocs in the Bash tool on Windows; write files with the Write tool.
+- Next 16.4 dev on Windows: with `logging.browserToTerminal` on, each browser log line is written to `.next/dev/logs`, the watcher recompiles and the page reloads forever. It is set to `false` in `next.config.ts`.
+- Claude in Chrome cannot resize a maximized window; un-maximize it for 390 px checks.

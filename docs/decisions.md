@@ -42,3 +42,5 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **38 · Mocha drinks** (default): a recipe has one concentrate, so mocha presets are espresso + 3 dashes of cocoa + 20 g whipped cream (no separate chocolate sauce).
 - **39 · Taste engine** (default): each ingredient adds a fixed amount per unit to each axis (water lowers boldness), then each axis is clamped to 0–100. Fixed signs per axis keep the spec's invariants true by construction.
 - **40 · Recipe hash** (default): cyrb53 over a canonical JSON (sorted keys, zeros dropped), 14 hex characters; identical on browser and server.
+- **41 · Dev sign-in route for look checks** (default, flagged): `/api/dev/sign-in?as=admin|customer1|customer2` signs in a seed account on the server from `.env.local`, so the AI never handles a password. It returns 404 unless `NODE_ENV=development`, not on Vercel, and the database is the dev branch.
+- **42 · Base change** (default): the "Changing the base resets your recipe" dialog appears only once the recipe differs from the current preset's defaults; an untouched preset switches straight away.
