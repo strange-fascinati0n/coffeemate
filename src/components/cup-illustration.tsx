@@ -115,7 +115,7 @@ export function CupIllustration({
   const baseColor =
     recipe && preset
       ? mix([
-          { color: CONCENTRATE_COLOR[preset.concentrate], weight: recipe.concentrateMl * 3 },
+          { color: CONCENTRATE_COLOR[preset.concentrate], weight: recipe.concentrateMl * 12 },
           { color: WATER_COLOR, weight: recipe.waterMl },
         ])
       : "transparent";

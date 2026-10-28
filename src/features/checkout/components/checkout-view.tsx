@@ -82,6 +82,7 @@ export function CheckoutView({ level, beans, coinsCentavos, locations }: Props) 
   const [useBeans, setUseBeans] = useState(false);
   const [beansWanted, setBeansWanted] = useState(0);
   const [pending, setPending] = useState(false);
+  const [placed, setPlaced] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState<string | null>(null);
   const [now] = useState(() => new Date());
 
@@ -114,6 +115,17 @@ export function CheckoutView({ level, beans, coinsCentavos, locations }: Props) 
   const discountPct = levelDiscountPercent(level);
 
   if (!hydrated) return <Skeleton className="h-96 rounded-3xl" />;
+  if (placed) {
+    return (
+      <div
+        className="glass flex items-center justify-center gap-2 rounded-3xl border p-8"
+        role="status"
+      >
+        <Loader2 className="animate-spin" aria-hidden />
+        Opening your receipt…
+      </div>
+    );
+  }
 
   if (priced.length === 0) {
     return (
@@ -182,6 +194,7 @@ export function CheckoutView({ level, beans, coinsCentavos, locations }: Props) 
       router.refresh();
       return;
     }
+    setPlaced(true);
     tray.clear();
     const params = new URLSearchParams({ placed: "1", exp: String(result.data.expEarned) });
     if (result.data.levelUp)

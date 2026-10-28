@@ -2,7 +2,7 @@
 import "server-only";
 import { and, count, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { db } from "@/server/db";
-import { profiles, user } from "@/server/db/schema";
+import { orders, profiles, user } from "@/server/db/schema";
 
 export type AdminUserRow = {
   id: string;
@@ -14,8 +14,7 @@ export type AdminUserRow = {
   orderCount: number;
 };
 
-/** Order counts arrive with the orders table; until then this is zero. */
-const orderCountSql = sql<number>`0`;
+const orderCountSql = sql<number>`(select count(*)::int from ${orders} where ${orders.userId} = ${user.id})`;
 
 export async function listUsers(search: string | undefined): Promise<AdminUserRow[]> {
   const q = search?.trim();
