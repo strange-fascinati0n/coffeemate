@@ -61,7 +61,7 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
 - [x] Phase 2 · Scaffold, quality gates, agent files (2026-10-28)
 - [x] Phase 3 · Provision Vercel + Neon, env vars (2026-10-28)
 - [x] Phase 4 · Foundations: env, database, auth, shell, seed (2026-10-28; migrations 0000_foundation, 0001_profile_on_user_insert)
-- [ ] Phase 5 · First deploy, owner admin sign-up
+- [x] Phase 5 · First deploy, owner admin sign-up (2026-10-28, https://coffeemate-orcin.vercel.app)
 - [ ] Phase 6 · MVP
   - [ ] 1 · Accounts, roles, admin users
   - [ ] 2 · Catalog and engines

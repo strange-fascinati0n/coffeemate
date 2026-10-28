@@ -59,7 +59,14 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => ({
-          data: { ...user, role: resolveRole(user.email, adminEmails) },
+          // Admins creating admins pass role "admin"; everyone else is resolved from ADMIN_EMAILS.
+          data: {
+            ...user,
+            role:
+              (user as { role?: string }).role === "admin"
+                ? "admin"
+                : resolveRole(user.email, adminEmails),
+          },
         }),
       },
     },
