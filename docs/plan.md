@@ -59,8 +59,8 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
 - [x] Phase 0 · Preflight: tools and accounts checked (2026-10-28)
 - [x] Phase 1 · Plan approved (2026-10-28)
 - [x] Phase 2 · Scaffold, quality gates, agent files (2026-10-28)
-- [ ] Phase 3 · Provision Vercel + Neon, env vars
-- [ ] Phase 4 · Foundations: env, database, auth, shell, seed
+- [x] Phase 3 · Provision Vercel + Neon, env vars (2026-10-28)
+- [x] Phase 4 · Foundations: env, database, auth, shell, seed (2026-10-28; migrations 0000_foundation, 0001_profile_on_user_insert)
 - [ ] Phase 5 · First deploy, owner admin sign-up
 - [ ] Phase 6 · MVP
   - [ ] 1 · Accounts, roles, admin users

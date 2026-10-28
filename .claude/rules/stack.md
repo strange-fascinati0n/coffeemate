@@ -22,5 +22,16 @@ paths:
 - shadcn 4 (`radix-nova` style) imports `cn` from the `cn` package (shadcn's clsx + tailwind-merge replacement), re-exported from `src/lib/utils.ts`.
 - pnpm 12 blocks dependency build scripts unless they're listed in `pnpm-workspace.yaml` `allowBuilds`. Better Auth's optional peers (`@prisma/client`, `better-sqlite3`) are set to `false`; `esbuild` is `true`.
 - corepack can't write to `C:\Program Files\nodejs` without admin rights; pnpm was installed with `npm i -g pnpm`.
-- Don't add `@better-auth/cli` as a dependency (it pulls Prisma and SQLite). Run it with `pnpm dlx @better-auth/cli@latest generate`.
+- The Better Auth CLI is the `auth` package now (`@better-auth/cli` is stale at 1.4 and pulls Prisma and SQLite). Run `pnpm dlx auth@1.7.14 generate --config src/server/auth.ts --output src/server/db/schema/auth.ts --yes` with `SKIP_ENV_VALIDATION=1` and a dummy `DATABASE_URL`.
+- `server-only` throws outside Next, so nothing the CLI, scripts or seed load may import it (`db/index.ts`, `auth.ts`). Use it in `authz.ts` and `queries.ts`.
+- Better Auth `create.after` database hooks run **after** the transaction commits; same-transaction work needs a Postgres trigger (decision 30).
 - Zod 4: use `z.email()`, `z.uuid()` and `{ error: "…" }` (not `message`) for custom errors.
+- create-next-app initialised git on `master`; the repo uses `main`.
+- `tsc` needs Next's generated route types (`LayoutProps`, typed routes), so `pnpm typecheck` runs `next typegen` first. Route-group layouts type `children` as `React.ReactNode`.
+- `tsx` scripts with top-level await must be `.mts`; plain `.ts` compiles to CJS.
+- dotenv treats `#` in an unquoted value as a comment. Write generated values quoted.
+- `vercel env add` in non-interactive mode needs `--environment <env> --yes` with the value on stdin. Capture `neonctl connection-string` output in a variable first (it writes to stderr when piped).
+- `neonctl auth` times out after 60 s; the owner runs it with `! npx neonctl auth`.
+- The Vercel Neon integration installs agent skills into `.agents/` and `.claude/skills/`; they were removed (no skills at init).
+- `pg` warns that `sslmode=require` is treated as `verify-full`; harmless with Neon's valid certificates.
+- Avoid big multi-line heredocs in the Bash tool on Windows; write files with the Write tool.

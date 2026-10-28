@@ -1,0 +1,3 @@
+// Barrel for every Drizzle table, used by the client and drizzle-kit.
+export * from "./auth";
+export * from "./profiles";

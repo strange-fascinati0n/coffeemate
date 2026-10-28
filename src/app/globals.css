@@ -8,22 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter),
+    system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -40,6 +29,21 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-solid: var(--card-solid);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* CoffeeMate brand tokens */
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-ink: var(--terracotta-ink);
+  --color-terracotta-foreground: var(--terracotta-foreground);
+  --color-success: var(--success);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,83 +53,240 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Light: Warm Latte Linen, Burnt Sienna, Maple Syrup Gold, Roasted Cocoa, Crisp White glass. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.875rem;
+  --background: #faf6f0;
+  --foreground: #451a03;
+  --card: rgb(255 255 255 / 0.72);
+  --card-solid: #ffffff;
+  --card-foreground: #451a03;
+  --popover: #ffffff;
+  --popover-foreground: #451a03;
+  --primary: #ea580c;
+  --primary-foreground: #1c100b; /* AA: Chestnut on Sienna 5.2:1 (white is 3.6:1) */
+  --secondary: #f3e8da;
+  --secondary-foreground: #451a03;
+  --muted: #f1e7db;
+  --muted-foreground: #6b4a3a;
+  --accent: #f3e8da;
+  --accent-foreground: #451a03;
+  --destructive: #b91c1c;
+  --border: rgb(69 26 3 / 0.12);
+  --input: rgb(69 26 3 / 0.2);
+  --ring: #ea580c;
+  --brand: #ea580c;
+  --brand-ink: #c2410c; /* AA text in brand colour on linen 4.8:1 */
+  --gold: #d97706;
+  --gold-ink: #b45309; /* AA gold text on linen 4.7:1 */
+  --terracotta: #c2410c;
+  --terracotta-ink: #c2410c;
+  --terracotta-foreground: #ffffff;
+  --success: #15803d;
+  --chart-1: #ea580c;
+  --chart-2: #d97706;
+  --chart-3: #c2410c;
+  --chart-4: #92400e;
+  --chart-5: #f59e0b;
+  --glass-blur: 20px;
+  --shadow-glass: 0 1px 2px rgb(69 26 3 / 0.06), 0 8px 24px rgb(69 26 3 / 0.08);
 }
 
+/* Dark: Deep Chestnut, Rich Espresso, Warm Amber, Baked Terracotta, Soft Cream. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #1c100b;
+  --foreground: #fdfbf7;
+  --card: rgb(43 27 23 / 0.72);
+  --card-solid: #2b1b17;
+  --card-foreground: #fdfbf7;
+  --popover: #2b1b17;
+  --popover-foreground: #fdfbf7;
+  --primary: #d97706;
+  --primary-foreground: #1c100b; /* AA: Chestnut on Amber 5.8:1 (cream is 3.1:1) */
+  --secondary: #3a2620;
+  --secondary-foreground: #fdfbf7;
+  --muted: #3a2620;
+  --muted-foreground: #c9b8ae;
+  --accent: #3a2620;
+  --accent-foreground: #fdfbf7;
+  --destructive: #f87171;
+  --border: rgb(253 251 247 / 0.1);
+  --input: rgb(253 251 247 / 0.16);
+  --ring: #d97706;
+  --brand: #d97706;
+  --brand-ink: #f59e0b;
+  --gold: #d97706;
+  --gold-ink: #f59e0b;
+  --terracotta: #c2410c;
+  --terracotta-ink: #fb923c; /* AA terracotta-toned text on chestnut 8.2:1 */
+  --terracotta-foreground: #fdfbf7; /* Cream on Terracotta 5.0:1 */
+  --success: #4ade80;
+  --chart-1: #d97706;
+  --chart-2: #c2410c;
+  --chart-3: #f59e0b;
+  --chart-4: #fb923c;
+  --chart-5: #fdba74;
+  --shadow-glass: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+  }
+  /* Inputs at 16px+ so iOS Safari never zooms on focus. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@layer components {
+  /* Translucent iOS-style card with a solid fallback where backdrop-filter is missing. */
+  .glass {
+    background-color: var(--card-solid);
+    box-shadow: var(--shadow-glass);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background-color: var(--card);
+      -webkit-backdrop-filter: saturate(180%) blur(var(--glass-blur));
+      backdrop-filter: saturate(180%) blur(var(--glass-blur));
+    }
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Range sliders: 28px+ thumbs that work on iOS Safari and Android Chrome. */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    accent-color: var(--brand);
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .range:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--brand) 0%,
+      var(--brand) var(--fill, 0%),
+      var(--muted) var(--fill, 0%),
+      var(--muted) 100%
+    );
+  }
+  .range::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--muted);
+  }
+  .range::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--brand);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid var(--brand);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  }
+  .range::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid var(--brand);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 40%, transparent);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 40%, transparent);
+  }
+
+  /* Hide scrollbars on snap carousels and chip rows while keeping them scrollable. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Cup pour/drop animations (CSS only). */
+@keyframes cm-pour {
+  from {
+    transform: scaleY(0.6);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes cm-drop {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes cm-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion: animations become quick fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 120ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    transition-property: opacity, color, background-color !important;
+    scroll-behavior: auto !important;
   }
 }

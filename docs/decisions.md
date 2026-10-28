@@ -31,3 +31,10 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **27 · Tray storage** (default): the tray lives in the browser (localStorage), so it does not follow the user across devices.
 - **28 · Seasonal items** (default): Pumpkin Spice syrup is always available (no date window).
 - **29 · Env loading in scripts** (default): `dotenv` loads `.env.local` for scripts and `drizzle.config.ts`.
+- **30 · Profile creation** (default, prompt vs code): Better Auth runs "after create" hooks only after its transaction commits, so a Postgres `AFTER INSERT` trigger on `user` creates the profile in the same transaction instead. It covers sign-up, admin-created users and the seed. The role is still set in Better Auth's "before create" hook with `resolveRole`.
+- **31 · Better Auth CLI** (default): the CLI is now the `auth` package (`pnpm dlx auth@1.7.14 generate`); the generated `schema/auth.ts` is not edited by hand and is skipped by the header check.
+- **32 · Better Auth tables** (default): Better Auth generates `timestamp` (without time zone) columns for its own tables; we keep them as generated. Our tables use `timestamptz`.
+- **33 · Logging** (default): Better Auth's logger is set to `warn` because it logs sign-up emails at `info`.
+- **34 · Rate limits** (default): sign-in 5 per minute, sign-up 3 per minute per IP, stored in the database.
+- **35 · Temporary password charset** (default): 16 characters without look-alikes (0/O, 1/l/I) or `#`, quotes and spaces, so values are safe in `.env` files.
+- **36 · WCAG contrast** (default): brand colours unchanged; foregrounds adjusted. Light: Chestnut `#1C100B` text on Burnt Sienna buttons (5.2:1; white is 3.6:1, Cocoa 4.2:1); brand-coloured text `#C2410C` (4.8:1 on linen); gold text `#B45309` (4.7:1); muted text `#6B4A3A` (7.3:1). Dark: Chestnut text on Amber buttons (5.8:1; Cream is 3.1:1); Cream on Terracotta fills (5.0:1); terracotta-toned text `#FB923C` on Chestnut (8.2:1, Terracotta itself is 3.6:1); muted `#C9B8AE` (9.7:1).
