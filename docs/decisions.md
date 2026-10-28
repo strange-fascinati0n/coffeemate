@@ -48,3 +48,4 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **44 · Beans with CoffeeCoins** (default): "Combined" allows Beans with any of the methods above it (GCash, Maya or CoffeeCoins) for the rest.
 - **45 · Price-change guard** (default): checkout sends the amount it showed; the server recomputes everything and refuses the order if its amount due differs ("Your total changed…").
 - **46 · Ledger → orders foreign key** (default): added in hand-written migration 0006, not in the Drizzle schema, so drizzle-kit never re-adds it.
+- **47 · Phone-width checks** (default): when the browser window can't be resized, screens are checked in a 390 px same-origin frame; framing is allowed only by the dev server.

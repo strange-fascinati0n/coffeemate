@@ -62,18 +62,19 @@ After the MVP (not now): real payment gateway, real SMS/email OTP, Senior/PWD di
 - [x] Phase 3 · Provision Vercel + Neon, env vars (2026-10-28)
 - [x] Phase 4 · Foundations: env, database, auth, shell, seed (2026-10-28; migrations 0000_foundation, 0001_profile_on_user_insert)
 - [x] Phase 5 · First deploy, owner admin sign-up (2026-10-28, https://coffeemate-orcin.vercel.app)
-- [ ] Phase 6 · MVP
-  - [ ] 1 · Accounts, roles, admin users
-  - [ ] 2 · Catalog and engines
-  - [ ] 3 · Barista Builder
-  - [ ] 4 · Rewards
-  - [ ] 5 · Saved locations
-  - [ ] 6 · Tray and checkout
-  - [ ] 7 · Orders, tracking, receipt
-  - [ ] 8 · Creations and share image
-  - [ ] 9 · Onboarding, Home, theme, install
-  - [ ] 10 · Admin queue and dashboard
-  - [ ] Look check, docs, ship
+- [x] Phase 6 · MVP (shipped 2026-10-28; migrations 0002–0007, all additive)
+  - [x] 1 · Accounts, roles, admin users: /admin/users, make/remove/add admin; owner is admin via ADMIN_EMAILS
+  - [x] 2 · Catalog and engines: 29 presets, pricing with 60% floor and premiums, VAT, nutrition, taste, recipe rules (pure, unit tested)
+  - [x] 3 · Barista Builder: 5 strict steps, live cup, price, macros, radar, phone stats sheet
+  - [x] 4 · Rewards: EXP levels, Beans, CoffeeCoins with demo top-up, 6 badges (migrations 0002 rewards, 0003 welcome Beans)
+  - [x] 5 · Saved locations: max 8, one default, archive (migration 0004)
+  - [x] 6 · Tray and checkout: pick-up ETA/slots or delivery, GCash/Maya demo OTP, CoffeeCoins, Beans; one transaction (migrations 0005 orders, 0006 code lock)
+  - [x] 7 · Orders, tracking, receipt: 15 s live tracking, receipt PNG, QR pick-up code
+  - [x] 8 · Creations and share image: save/rename/icon/archive, one-tap reorder, 1080×1350 canvas image (migration 0007)
+  - [x] 9 · Onboarding, Home, theme, install: intro carousel, Order again, autumn banner, web manifest + icons
+  - [x] 10 · Admin queue and dashboard: status filter + code search, advance button, 20+ metrics in Asia/Manila
+  - [x] Look check (390 px and desktop, light and dark, customer and admin), docs, ship
+  - Owner to-dos: click through production (checklist in the final report); export AI logs to docs/ai-logs/.
 - [ ] Phase 7 · Wrap-up docs
 
 ## Reference tables
