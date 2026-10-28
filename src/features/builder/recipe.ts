@@ -131,46 +131,6 @@ export function recipeHash(recipe: Recipe): string {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, "0");
 }
 
-// ---- Builder steps ---------------------------------------------------------
-
-export const STEPS = [
-  { n: 1, label: "Base" },
-  { n: 2, label: "Extraction" },
-  { n: 3, label: "Dairy" },
-  { n: 4, label: "Flavour" },
-  { n: 5, label: "Foam & Toppings" },
-] as const;
-
-export type StepStatus = "done" | "active" | "open" | "locked";
-export type StepInfo = { n: number; status: StepStatus; lockedHint: string | null };
-
-/**
- * Which steps are locked, done or active. `furthest` is the furthest step the user has
- * reached with Next; steps beyond it stay locked, and steps 3–5 lock again when Step 2 is invalid.
- */
-export function stepState(recipe: Recipe | null, current: number, furthest: number): StepInfo[] {
-  const hasBase = !!recipe && !!getPreset(recipe.baseId);
-  const poured = !!recipe && baseIsPoured(recipe);
-  return STEPS.map(({ n }) => {
-    let blocker: number | null = null;
-    if (n >= 2 && !hasBase) blocker = 1;
-    else if (n >= 3 && !poured) blocker = 2;
-    else if (n > furthest) blocker = n - 1;
-    if (blocker !== null && n !== current) {
-      return { n, status: "locked" as const, lockedHint: `Finish step ${blocker} first` };
-    }
-    if (n === current) return { n, status: "active" as const, lockedHint: null };
-    return { n, status: n < current ? ("done" as const) : ("open" as const), lockedHint: null };
-  });
-}
-
-/** Whether "Next" is allowed on a step (steps 3–5 accept zero). */
-export function canAdvance(recipe: Recipe | null, step: number): boolean {
-  if (step === 1) return !!recipe && !!getPreset(recipe.baseId);
-  if (step === 2) return !!recipe && baseIsPoured(recipe);
-  return !!recipe && baseIsPoured(recipe);
-}
-
 // ---- Ingredient rows (orders, receipts, admin metrics) ----------------------
 
 export type IngredientGroup = "base" | "water" | "dairy" | "syrup" | "foam" | "topping";

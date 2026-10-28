@@ -1,15 +1,7 @@
 // Unit tests for recipe validation, hashing and step state.
 import { describe, expect, it } from "vitest";
 import { defaultRecipe, emptyRecipe, type Recipe } from "./catalog";
-import {
-  canAdvance,
-  recipeHash,
-  recipeSummary,
-  salvageRecipe,
-  SEQUENCE_ERROR,
-  stepState,
-  validateRecipe,
-} from "./recipe";
+import { recipeHash, recipeSummary, salvageRecipe, SEQUENCE_ERROR, validateRecipe } from "./recipe";
 
 const edit = (r: Recipe, fn: (r: Recipe) => void) => {
   const c = structuredClone(r);
@@ -140,38 +132,6 @@ describe("recipeHash", () => {
 
   it("changes when any amount changes", () => {
     expect(recipeHash(edit(latte(), (r) => (r.syrups.vanilla = 5)))).not.toBe(recipeHash(latte()));
-  });
-});
-
-describe("stepState", () => {
-  it("locks steps 2–5 until a base is picked", () => {
-    const s = stepState(null, 1, 1);
-    expect(s.map((x) => x.status)).toEqual(["active", "locked", "locked", "locked", "locked"]);
-    expect(s[1]!.lockedHint).toBe("Finish step 1 first");
-  });
-
-  it("opens steps in order as the user moves on", () => {
-    const s = stepState(latte(), 3, 3);
-    expect(s.map((x) => x.status)).toEqual(["done", "done", "active", "locked", "locked"]);
-    expect(s[3]!.lockedHint).toBe("Finish step 3 first");
-  });
-
-  it("re-locks steps 3+ when step 2 becomes invalid", () => {
-    const broken = edit(latte(), (r) => {
-      r.concentrateMl = 10;
-      r.waterMl = 0;
-    });
-    const s = stepState(broken, 2, 5);
-    expect(s.map((x) => x.status)).toEqual(["done", "active", "locked", "locked", "locked"]);
-    expect(s[2]!.lockedHint).toBe("Finish step 2 first");
-  });
-
-  it("Next needs a base on step 1 and the base minimum on step 2; 3–5 allow zero", () => {
-    expect(canAdvance(null, 1)).toBe(false);
-    expect(canAdvance(emptyRecipe("cafe-latte"), 2)).toBe(false);
-    const poured = edit(emptyRecipe("cafe-latte"), (r) => (r.concentrateMl = 60));
-    expect(canAdvance(poured, 2)).toBe(true);
-    expect(canAdvance(poured, 4)).toBe(true);
   });
 });
 

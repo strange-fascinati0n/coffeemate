@@ -18,6 +18,10 @@ type Props = {
   hint?: ReactNode;
   readout?: string;
   locked?: string | null;
+  disabled?: boolean;
+  /** Group one slider drag into one undo entry. */
+  onGestureStart?: () => void;
+  onGestureEnd?: () => void;
 };
 
 export function snap(value: number, step: number, max: number): number {
@@ -36,6 +40,9 @@ export function SliderField({
   hint,
   readout,
   locked,
+  disabled = false,
+  onGestureStart,
+  onGestureEnd,
 }: Props) {
   const id = useId();
   const ceiling = Math.max(value, Math.min(max, limit ?? max));
@@ -71,7 +78,8 @@ export function SliderField({
             aria-label={`${label} amount`}
             inputMode="numeric"
             pattern="[0-9]*"
-            className="h-9 w-16 rounded-lg border bg-background px-2 text-right text-base tabular-nums"
+            disabled={disabled}
+            className="h-9 w-16 rounded-lg border bg-background px-2 text-right text-base tabular-nums disabled:opacity-50"
             value={draft ?? String(value)}
             onFocus={(e) => {
               setDraft(String(value));
@@ -90,6 +98,11 @@ export function SliderField({
         id={id}
         type="range"
         className="range"
+        disabled={disabled}
+        onPointerDown={onGestureStart}
+        onPointerUp={onGestureEnd}
+        onPointerCancel={onGestureEnd}
+        onBlur={onGestureEnd}
         min={0}
         max={max}
         step={step}

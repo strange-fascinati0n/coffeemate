@@ -10,8 +10,18 @@ function point(axis: number, value: number): [number, number] {
   return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
 }
 
-export function TasteRadar({ taste, size = 200 }: { taste: Taste; size?: number }) {
+export function TasteRadar({
+  taste,
+  size = 200,
+  labels = {},
+}: {
+  taste: Taste;
+  size?: number;
+  /** Optional axis label overrides, e.g. { boldness: "Bitterness" }. */
+  labels?: Partial<Record<keyof Taste, string>>;
+}) {
   const values = TASTE_AXES.map((a) => taste[a.key]);
+  const label = (i: number) => labels[TASTE_AXES[i]!.key] ?? TASTE_AXES[i]!.label;
   const polygon = values
     .map((v, i) => point(i, v))
     .map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`)
@@ -22,11 +32,11 @@ export function TasteRadar({ taste, size = 200 }: { taste: Taste; size?: number 
       <div className="grid grid-cols-[auto_1fr_auto] grid-rows-[auto_1fr_auto] items-center gap-1 text-center text-[11px] leading-tight text-muted-foreground">
         <span />
         <span className="font-medium">
-          {TASTE_AXES[0].label} <b className="text-foreground tabular-nums">{values[0]}</b>
+          {label(0)} <b className="text-foreground tabular-nums">{values[0]}</b>
         </span>
         <span />
         <span className="w-14 text-right font-medium">
-          {TASTE_AXES[3].label} <b className="block text-foreground tabular-nums">{values[3]}</b>
+          {label(3)} <b className="block text-foreground tabular-nums">{values[3]}</b>
         </span>
         <div className="relative mx-auto aspect-square w-full" style={{ maxWidth: size }}>
           <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
@@ -65,16 +75,16 @@ export function TasteRadar({ taste, size = 200 }: { taste: Taste; size?: number 
           />
         </div>
         <span className="w-14 text-left font-medium">
-          {TASTE_AXES[1].label} <b className="block text-foreground tabular-nums">{values[1]}</b>
+          {label(1)} <b className="block text-foreground tabular-nums">{values[1]}</b>
         </span>
         <span />
         <span className="font-medium">
-          {TASTE_AXES[2].label} <b className="text-foreground tabular-nums">{values[2]}</b>
+          {label(2)} <b className="text-foreground tabular-nums">{values[2]}</b>
         </span>
         <span />
       </div>
       <figcaption className="sr-only">
-        Taste: {TASTE_AXES.map((a, i) => `${a.label} ${values[i]}`).join(", ")} out of 100.
+        Taste: {TASTE_AXES.map((_, i) => `${label(i)} ${values[i]}`).join(", ")} out of 100.
       </figcaption>
     </figure>
   );
