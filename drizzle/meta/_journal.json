@@ -36,6 +36,20 @@
       "when": 1793171344385,
       "tag": "0004_saved_locations",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793171595540,
+      "tag": "0005_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793171604180,
+      "tag": "0006_lock_order_code",
+      "breakpoints": true
     }
   ]
 }

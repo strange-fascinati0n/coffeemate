@@ -44,3 +44,7 @@ One line per decision, newest at the bottom. Format: **number · topic** (source
 - **40 · Recipe hash** (default): cyrb53 over a canonical JSON (sorted keys, zeros dropped), 14 hex characters; identical on browser and server.
 - **41 · Dev sign-in route for look checks** (default, flagged): `/api/dev/sign-in?as=admin|customer1|customer2` signs in a seed account on the server from `.env.local`, so the AI never handles a password. It returns 404 unless `NODE_ENV=development`, not on Vercel, and the database is the dev branch.
 - **42 · Base change** (default): the "Changing the base resets your recipe" dialog appears only once the recipe differs from the current preset's defaults; an untouched preset switches straight away.
+- **43 · Pick-up ETA storage** (default): no extra column; the ETA is recomputed from `created_at` and the drink count with the same rule (`scheduled_for` is null for "as soon as possible").
+- **44 · Beans with CoffeeCoins** (default): "Combined" allows Beans with any of the methods above it (GCash, Maya or CoffeeCoins) for the rest.
+- **45 · Price-change guard** (default): checkout sends the amount it showed; the server recomputes everything and refuses the order if its amount due differs ("Your total changed…").
+- **46 · Ledger → orders foreign key** (default): added in hand-written migration 0006, not in the Drizzle schema, so drizzle-kit never re-adds it.
