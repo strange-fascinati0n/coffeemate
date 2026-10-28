@@ -1,4 +1,4 @@
-// Layered SVG cup for a recipe; pure, so it also renders to static markup.
+// Layered SVG cup for a recipe; pure, renders to static markup.
 import type { CSSProperties } from "react";
 import {
   CUP_CAPACITY_ML,
